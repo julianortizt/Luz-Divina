@@ -44,7 +44,7 @@ if(module_enabled('home_testimonials')){
       </div>
     </div>
     <div class="hero-card reveal">
-      <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78auto=format&fit=crop&w=1400&q=80" alt="Luz espiritual angelical">
+      <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=1400&q=80" alt="Luz espiritual angelical">
       <div class="overlay">
         <div class="oracle-card">
           <span>Mensaje de luz</span>
@@ -64,9 +64,9 @@ if(module_enabled('home_testimonials')){
     </div>
     <div class="grid-3">
       <?php foreach ($services as $s): $name=L($s,$lang,'name'); $desc=L($s,$lang,'desc'); $gallery=[
-        'https://images.unsplash.com/photo-1506744038136-46273834b3fbauto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1500530855697-b586d89ba3eeauto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
       ]; ?>
       <article class="card reveal service-unified" style="grid-column:1/-1">
         <div class="grid-3 service-gallery" style="gap:0">
@@ -92,7 +92,7 @@ if(module_enabled('home_testimonials')){
 <?php if(module_enabled('about') && module_enabled('home_about')): ?>
 <section class="section section-alt">
   <div class="container split">
-    <img class="reveal" src="https://images.unsplash.com/photo-1519681393784-d120267933baauto=format&fit=crop&w=1200&q=80" alt="Ambiente espiritual con velas">
+    <img class="reveal" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80" alt="Ambiente espiritual con velas">
     <div class="reveal">
       <span class="badge"><?= e(t('section.about')) ?></span>
       <h2>Una experiencia espiritual elegante y cercana</h2>
