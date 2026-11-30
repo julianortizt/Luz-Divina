@@ -27,6 +27,9 @@ Sitio web espiritual para lectura de baraja española, con tienda/ecommerce bás
 ├─ assets/              # CSS, JS, imágenes
 ├─ includes/            # bootstrap, header, footer
 ├─ lang/                # Traducciones ES/EN/PT/FR/IT
+├─ deploy/              # Entrypoint, generación de config y guía Docker
+├─ Dockerfile           # Apache + PHP 8.4 para Railway/Render
+├─ docker-compose.yml   # Desarrollo local con MySQL
 ├─ config.example.php   # Plantilla de configuración (copiar a config.php)
 ├─ database.sql         # Esquema y datos iniciales
 ├─ install.example.php  # Plantilla del instalador (copiar a install.php)
@@ -85,6 +88,21 @@ Sitio web espiritual para lectura de baraja española, con tienda/ecommerce bás
 - Textos: `lang/*.json`
 - Logo/nombre: `includes/header.php` y `config.php`
 - Imágenes: URLs en BD o assets locales
+
+## Despliegue Docker (Railway / Render)
+
+Vercel no ejecuta PHP de forma oficial; para el sistema completo usa Docker con Apache + PHP 8.4 y MySQL gestionado:
+
+- `Dockerfile`, `docker-compose.yml`, `railway.toml`, `render.yaml` y `.env.example` están en la raíz.
+- `config.php` se genera automáticamente desde variables de entorno al arrancar.
+- La base se inicializa con `database.sql` de forma idempotente.
+- Healthcheck: `/robots.php`.
+- Guía completa: [`deploy/DEPLOYMENT.md`](deploy/DEPLOYMENT.md).
+
+```powershell
+copy .env.example .env
+docker compose up --build
+```
 
 ## Nota sobre pagos
 El checkout crea pedidos en BD y se coordina pago/envío por contacto/WhatsApp. Para pagos automáticos (Stripe/PayPal/Redsys), integrar pasarela en una fase siguiente.

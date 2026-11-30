@@ -1,0 +1,12 @@
+.git
+.gitignore
+config.php
+install.php
+_chk2.php
+.env
+.env.*
+*.log
+*.tmp
+data/
+uploads/
+assets/img/uploads/

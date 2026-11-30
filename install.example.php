@@ -11,6 +11,7 @@ $config = file_exists($configFile) ? require $configFile : [];
 $defaults = [
   'app_name' => 'Luz Divina Consultas Espirituales',
   'db_host' => 'localhost',
+  'db_port' => 3306,
   'db_name' => '',
   'db_user' => '',
   'db_pass' => '',
@@ -33,13 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
   $config['whatsapp_number'] = preg_replace('/\D+/', '', $config['whatsapp_number']);
   try {
-    $dsn = "mysql:host={$config['db_host']};charset={$config['db_charset']}";
+    $dsn = "mysql:host={$config['db_host']};port={$config['db_port']};charset={$config['db_charset']}";
     $pdo = new PDO($dsn, $config['db_user'], $config['db_pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $dbName = preg_replace('/[^a-zA-Z0-9_]/', '', $config['db_name']);
     if ($dbName === '') throw new RuntimeException('Nombre de BD inválido');
     $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
     $pdo->exec("USE `$dbName`");
     $sql = file_get_contents(__DIR__ . '/database.sql');
+    $sql = preg_replace('/^\xEF\xBB\xBF/', '', $sql);
     $sql = preg_replace('/CREATE DATABASE.*?;\s*/is', '', $sql);
     $sql = preg_replace('/USE\s+.*?;\s*/is', '', $sql);
     $stmts = array_filter(array_map('trim', preg_split('/;\s*\n/', $sql)));

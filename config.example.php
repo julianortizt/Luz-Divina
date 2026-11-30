@@ -10,6 +10,7 @@ return [
   'app_url' => 'https://tu-dominio.com',
 
   'db_host' => 'localhost',
+  'db_port' => 3306,
   'db_name' => 'luz_divina',
   'db_user' => 'tu_usuario_bd',
   'db_pass' => 'tu_password_bd',

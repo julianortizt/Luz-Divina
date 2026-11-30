@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-luz_divina}
+      DB_USER: ${DB_USER:-luzdivina}
+      DB_PASS: ${DB_PASS:-cambiar_password_bd}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@luzdivina.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-CAMBIAR_PASSWORD_AQUI}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-34000000000}
+      ENABLED_LANGS: ${ENABLED_LANGS:-es}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/var/www/html/assets/img/uploads
+      - sessions:/var/sessions
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-cambiar_root_bd}
+      MYSQL_DATABASE: ${DB_NAME:-luz_divina}
+      MYSQL_USER: ${DB_USER:-luzdivina}
+      MYSQL_PASSWORD: ${DB_PASS:-cambiar_password_bd}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:
+  uploads:
+  sessions:
