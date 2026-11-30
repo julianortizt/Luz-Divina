@@ -152,7 +152,7 @@ admin_header('Ajustes','settings');
     <div style="display:flex;align-items:end"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="messenger_enabled" <?= !empty($config['messenger_enabled'])?'checked':'' ?> style="width:auto"> Activar chat Messenger</label></div>
     <div><label>Messenger (usuario, ID o enlace)</label><input name="messenger_page" value="<?= e($config['messenger_page'] ?? '') ?>" placeholder="ej: luzdivina o https://m.me/luzdivina"></div>
     <?php if(!empty($config['messenger_enabled']) && trim((string)($config['messenger_page'] ?? '')) === '' && trim((string)($config['social_facebook'] ?? '')) === ''): ?>
-      <div class="full"><p class="notice err" style="margin:0">Para que aparezca el botón de Messenger, escribe el usuario de la página (ej. <code>luzdivina</code>) o un enlace como <code>https://m.me/luzdivina</code>.</p></div>
+      <div class="full"><p class="notice err" style="margin:0">El botón de Messenger ya se muestra en el sitio, pero aún no abre tu chat. Escribe el usuario de tu página (ej. <code>luzdivina</code>) o un enlace como <code>https://m.me/luzdivina</code>.</p></div>
     <?php endif; ?>
     <div class="full"><label>Facebook URL</label><input name="social_facebook" value="<?= e($config['social_facebook'] ?? '') ?>" placeholder="https://facebook.com/..."></div>
     <div class="full"><label>Instagram URL</label><input name="social_instagram" value="<?= e($config['social_instagram'] ?? '') ?>" placeholder="https://instagram.com/..."></div>

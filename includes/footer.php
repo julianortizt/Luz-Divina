@@ -52,26 +52,43 @@ $orders = [
   'messenger' => max(1,min(6,(int)($config['float_messenger_order'] ?? 3))),
 ];
 
+$messengerEnabled = !empty($config['messenger_enabled']);
 $messengerRaw = trim((string)($config['messenger_page'] ?? ''));
 $messengerUrl = '';
-if (!empty($config['messenger_enabled'])) {
+if ($messengerEnabled) {
   if ($messengerRaw !== '') {
     if (preg_match('~^https?://~i', $messengerRaw)) {
-      $messengerUrl = $messengerRaw;
+      if (preg_match('~[?&]id=(\d+)~', $messengerRaw, $m)) {
+        $messengerUrl = 'https://m.me/' . $m[1];
+      } else {
+        $messengerUrl = $messengerRaw;
+      }
+    } elseif (preg_match('~^(?:www\.)?m\.me/(.+)$~i', $messengerRaw, $m)) {
+      $mp = preg_replace('/[^a-zA-Z0-9.\-_]/', '', $m[1]);
+      if ($mp !== '') $messengerUrl = 'https://m.me/' . $mp;
     } else {
-      $mp = preg_replace('/[^a-zA-Z0-9.\-_]/', '', $messengerRaw);
+      $mp = preg_replace('/[^a-zA-Z0-9.\-_]/', '', ltrim($messengerRaw, '@'));
       if ($mp !== '') $messengerUrl = 'https://m.me/' . $mp;
     }
-  } elseif (!empty($config['social_facebook'])) {
-    if (preg_match('~facebook\.com/([A-Za-z0-9._-]+)~i', (string)$config['social_facebook'], $m)) {
+  }
+  if ($messengerUrl === '' && !empty($config['social_facebook'])) {
+    $fb = trim((string)$config['social_facebook']);
+    if (preg_match('~[?&]id=(\d+)~', $fb, $m)) {
+      $messengerUrl = 'https://m.me/' . $m[1];
+    } elseif (preg_match('~facebook\.com/([A-Za-z0-9._-]+)~i', $fb, $m)) {
       $handle = $m[1];
       if (!in_array(strtolower($handle), ['pages','profile.php','people','groups','watch','marketplace','share'], true)) {
         $messengerUrl = 'https://m.me/' . $handle;
       }
+    } elseif (preg_match('~^https?://~i', $fb)) {
+      $messengerUrl = $fb;
     }
   }
+  // Si está activado pero aún no hay página configurada, mostramos el botón
+  // igualmente para que el admin pueda verlo y completar el dato después.
+  if ($messengerUrl === '') $messengerUrl = 'https://m.me/';
 }
-$showMessenger = $messengerUrl !== '';
+$showMessenger = $messengerEnabled;
 $chatEnabled = module_enabled('chat');
 
 // Agrupa los botones visibles por esquina y los apila sin solaparse.
