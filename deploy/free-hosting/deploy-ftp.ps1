@@ -7,6 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$browserUa = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
 function Read-AccessFile([string]$path) {
   $values = @{}
@@ -42,6 +43,15 @@ function Encode-RemotePath([string]$relativePath) {
   return (($parts | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/')
 }
 
+function Get-InfinityCookie([string]$url) {
+  if (-not (Get-Command node -ErrorAction SilentlyContinue)) { return '' }
+  $solver = Join-Path $PSScriptRoot 'solve-cookie.js'
+  if (-not (Test-Path -LiteralPath $solver)) { return '' }
+  $value = & node $solver $url 2>$null
+  if ($LASTEXITCODE -eq 0 -and [string]$value -match '^[a-f0-9]{16,}$') { return ([string]$value).Trim() }
+  return ''
+}
+
 $cfg = Read-AccessFile $AccessFile
 
 $ftpHost = Require-Key $cfg 'FTP_HOST'
@@ -54,6 +64,8 @@ $ftpSsl = $cfg.ContainsKey('FTP_SSL') -and ([string]$cfg['FTP_SSL']).ToLowerInva
 $scheme = if ($ftpSsl) { 'ftps' } else { 'ftp' }
 $authority = if ($ftpPort -eq 21) { $ftpHost } else { "$ftpHost`:$ftpPort" }
 $siteUrl = ([string](Require-Key $cfg 'SITE_URL')).TrimEnd('/')
+$antiCookie = Get-InfinityCookie $siteUrl
+$cookieArgs = if ($antiCookie) { @('-b', "__test=$antiCookie") } else { @() }
 
 if ([System.IO.Path]::IsPathRooted($ZipPath)) { $zipFull = $ZipPath } else { $zipFull = Join-Path $root $ZipPath }
 if (-not (Test-Path -LiteralPath $zipFull)) {
@@ -77,7 +89,7 @@ try {
     $i++
     $relative = $file.FullName.Substring($stage.Length + 1).Replace('\', '/')
     $remote = Encode-RemotePath $relative
-    $url = "$scheme://$authority$ftpDir/$remote"
+    $url = "${scheme}://$authority$ftpDir/$remote"
     $curlArgs = @('--silent', '--show-error', '--fail', '--ftp-create-dirs')
     if ($ftpSsl) { $curlArgs += '--ssl-reqd' }
     $curlArgs += @('--user', "$ftpUser`:$ftpPass", '--upload-file', $file.FullName, $url)
@@ -104,34 +116,35 @@ try {
       default_lang      = if ($cfg.ContainsKey('DEFAULT_LANG')) { [string]$cfg['DEFAULT_LANG'] } else { 'es' }
     }
 
-    $postArgs = @('--silent', '--show-error', '--fail', '-L', '-X', 'POST')
+    $postArgs = @('--silent', '--show-error', '--fail', '-L', '--http1.1', '--user-agent', $browserUa) + $cookieArgs + @('-X', 'POST')
     foreach ($key in $postPairs.Keys) {
       $postArgs += @('--data-urlencode', "$key=$($postPairs[$key])")
     }
     $postArgs += "$siteUrl/install.php"
     $installOutput = Invoke-Curl $postArgs 'instalar'
-    if ($installOutput -match 'Instalaci.n completada') {
+    $installOk = ($installOutput -match 'Instalaci') -and ($installOutput -notmatch 'notice err')
+    if ($installOk) {
       Write-Host 'Instalador OK'
+      Write-Host 'Borrando install.php del servidor...'
+      $deleteArgs = @('--silent', '--show-error', '--fail')
+      if ($ftpSsl) { $deleteArgs += '--ssl-reqd' }
+      $deleteArgs += @('--user', "$ftpUser`:$ftpPass", '--quote', "DELE $ftpDir/install.php", "${scheme}://$authority/")
+      try {
+        [void](Invoke-Curl $deleteArgs 'borrar install.php')
+        Write-Host 'install.php eliminado'
+      } catch {
+        Write-Host 'AVISO: no se pudo borrar install.php automáticamente; bórralo desde el File Manager.'
+      }
     } else {
-      Write-Host 'AVISO: el instalador no confirmó éxito. Revisa /install.php manualmente.'
-    }
-
-    Write-Host 'Borrando install.php del servidor...'
-    $deleteArgs = @('--silent', '--show-error', '--fail')
-    if ($ftpSsl) { $deleteArgs += '--ssl-reqd' }
-    $deleteArgs += @('--user', "$ftpUser`:$ftpPass", '--quote', "DELE $ftpDir/install.php", "$scheme://$authority/")
-    try {
-      [void](Invoke-Curl $deleteArgs 'borrar install.php')
-      Write-Host 'install.php eliminado'
-    } catch {
-      Write-Host 'AVISO: no se pudo borrar install.php automáticamente; bórralo desde el File Manager.'
+      Write-Host 'AVISO: el instalador NO confirmó éxito. Se conserva install.php para reintentar.'
     }
   }
 
   Write-Host 'Verificando URLs...'
   foreach ($path in @('/', '/index.php', '/admin/login.php', '/robots.txt', '/sitemap.xml')) {
     $tmpOut = Join-Path ([System.IO.Path]::GetTempPath()) ('ld-http-' + [guid]::NewGuid().ToString('N'))
-    $code = & curl.exe --silent --show-error --output $tmpOut --write-out '%{http_code}' "$siteUrl$path"
+    $verifyArgs = @('--silent', '--show-error', '--http1.1', '--user-agent', $browserUa) + $cookieArgs + @('--output', $tmpOut, '--write-out', '%{http_code}', "$siteUrl$path")
+    $code = & curl.exe @verifyArgs
     if (Test-Path -LiteralPath $tmpOut) { Remove-Item -LiteralPath $tmpOut -Force }
     Write-Host "  $path -> $code"
   }
