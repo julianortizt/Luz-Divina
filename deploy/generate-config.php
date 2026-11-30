@@ -90,6 +90,16 @@ if (in_array($floatPosition, ['bottom-right', 'bottom-left', 'top-right', 'top-l
 } else {
     $config['float_position'] = $config['float_side'] === 'left' ? 'bottom-left' : 'bottom-right';
 }
+foreach ([
+    'float_whatsapp_position' => 'FLOAT_WHATSAPP_POSITION',
+    'float_messenger_position' => 'FLOAT_MESSENGER_POSITION',
+    'float_chat_position' => 'FLOAT_CHAT_POSITION',
+] as $key => $envName) {
+    $pos = env_first([$envName], '');
+    $config[$key] = in_array($pos, ['bottom-right', 'bottom-left', 'top-right', 'top-left'], true)
+        ? $pos : $config['float_position'];
+}
+$config['float_side'] = str_ends_with($config['float_whatsapp_position'], 'left') ? 'left' : 'right';
 
 $modules = $config['modules'];
 $enabledModules = env_first(['ENABLED_MODULES'], '');

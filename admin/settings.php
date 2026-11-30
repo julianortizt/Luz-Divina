@@ -59,13 +59,17 @@ if($_SERVER['REQUEST_METHOD']==='POST' && csrf_check($_POST['csrf'] ?? '')){
   $config['layout_service_images'] = in_array($_POST['layout_service_images'] ?? '', ['top','left'], true) ? $_POST['layout_service_images'] : 'top';
 
   $floatPositions = ['bottom-right','bottom-left','top-right','top-left'];
-  $floatPosition = $_POST['float_position'] ?? '';
-  if(!in_array($floatPosition, $floatPositions, true)){
+  $legacyPosition = $_POST['float_position'] ?? ($config['float_position'] ?? '');
+  if(!in_array($legacyPosition, $floatPositions, true)){
     $legacySide = in_array($_POST['float_side'] ?? '', ['left','right'], true) ? $_POST['float_side'] : ($config['float_side'] ?? 'right');
-    $floatPosition = $legacySide === 'left' ? 'bottom-left' : 'bottom-right';
+    $legacyPosition = $legacySide === 'left' ? 'bottom-left' : 'bottom-right';
   }
-  $config['float_position'] = $floatPosition;
-  $config['float_side'] = str_ends_with($floatPosition, 'left') ? 'left' : 'right';
+  $config['float_position'] = $legacyPosition;
+  foreach(['float_whatsapp_position','float_messenger_position','float_chat_position'] as $k){
+    $position = $_POST[$k] ?? '';
+    $config[$k] = in_array($position, $floatPositions, true) ? $position : $legacyPosition;
+  }
+  $config['float_side'] = str_ends_with($config['float_whatsapp_position'], 'left') ? 'left' : 'right';
   foreach(['float_whatsapp_order','float_messenger_order','float_chat_order'] as $k){ $v=(int)($_POST[$k] ?? 1); $config[$k]=max(1,min(6,$v)); }
 
   $config['modules'] = $config['modules'] ?? [];
@@ -96,9 +100,19 @@ admin_header('Ajustes','settings');
     <div><label>Imagen sección Nosotros</label><select name="layout_about_image"><?php foreach(['left'=>'Izquierda','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_about_image']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Imágenes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galería)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Elige la esquina donde aparecen y su orden de apilado (1 = más pegado a esa esquina).</p></div>
-    <?php $floatPositions = ['bottom-right'=>'Abajo a la derecha','bottom-left'=>'Abajo a la izquierda','top-right'=>'Arriba a la derecha','top-left'=>'Arriba a la izquierda']; $currentFloatPosition = $config['float_position'] ?? (($config['float_side'] ?? 'right') === 'left' ? 'bottom-left' : 'bottom-right'); ?>
-    <div><label>Ubicación de botones flotantes</label><select name="float_position"><?php foreach($floatPositions as $k=>$v): ?><option value="<?= $k ?>" <?= $currentFloatPosition===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Elige la esquina de cada botón y su orden de apilado (1 = más pegado a esa esquina).</p></div>
+    <?php
+      $floatPositions = ['bottom-right'=>'Abajo a la derecha','bottom-left'=>'Abajo a la izquierda','top-right'=>'Arriba a la derecha','top-left'=>'Arriba a la izquierda'];
+      $legacyFloatPosition = $config['float_position'] ?? (($config['float_side'] ?? 'right') === 'left' ? 'bottom-left' : 'bottom-right');
+      $floatButtonPositions = [
+        'float_whatsapp_position' => ['label' => 'Ubicación WhatsApp', 'value' => $config['float_whatsapp_position'] ?? $legacyFloatPosition],
+        'float_messenger_position' => ['label' => 'Ubicación Messenger', 'value' => $config['float_messenger_position'] ?? $legacyFloatPosition],
+        'float_chat_position' => ['label' => 'Ubicación Chat IA', 'value' => $config['float_chat_position'] ?? $legacyFloatPosition],
+      ];
+    ?>
+    <?php foreach($floatButtonPositions as $fieldName => $field): ?>
+      <div><label><?= e($field['label']) ?></label><select name="<?= e($fieldName) ?>"><?php foreach($floatPositions as $k=>$v): ?><option value="<?= $k ?>" <?= $field['value']===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <?php endforeach; ?>
     <div><label>Orden WhatsApp</label><input type="number" min="1" max="6" name="float_whatsapp_order" value="<?= e((string)($config['float_whatsapp_order']??1)) ?>"></div>
     <div><label>Orden Chat IA</label><input type="number" min="1" max="6" name="float_chat_order" value="<?= e((string)($config['float_chat_order']??2)) ?>"></div>
     <div><label>Orden Messenger</label><input type="number" min="1" max="6" name="float_messenger_order" value="<?= e((string)($config['float_messenger_order']??3)) ?>"></div>
