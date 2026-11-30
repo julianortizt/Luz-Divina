@@ -1,11 +1,11 @@
 <?php
 http_response_code(404);
-$pageTitle = 'P?gina no encontrada | Luz Divina';
-$pageDesc = 'La p?gina que buscas no existe o fue movida.';
+$pageTitle = 'Página no encontrada | Luz Divina';
+$pageDesc = 'La página que buscas no existe o fue movida.';
 require_once __DIR__ . '/includes/header.php';
 $lang = current_lang();
 ?>
-<section class="page-hero"><div class="container"><span class="badge">404</span><h1>P?gina no encontrada</h1><p>La luz te gu?a de regreso. La p?gina que buscas no existe o fue movida.</p></div></section>
+<section class="page-hero"><div class="container"><span class="badge">404</span><h1><?= e(c('not_found_title')) ?></h1><p><?= e(c('not_found_text')) ?></p></div></section>
 <section class="section"><div class="container" style="text-align:center">
   <p class="lead">Puedes volver al inicio o explorar nuestros servicios.</p>
   <div class="hero-actions" style="justify-content:center;margin-top:1rem">

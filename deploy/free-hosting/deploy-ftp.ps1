@@ -91,6 +91,8 @@ try {
     # config.php se genera con los datos reales al ejecutar install.php.
     # Subir la plantilla sanitizada lo sobrescribe y rompe el sitio.
     if ($relative -eq 'config.php') { continue }
+    # En despliegues normales no se sube el instalador: ya no debe existir en el servidor.
+    if ($SkipInstall -and $relative -eq 'install.php') { continue }
     $remote = Encode-RemotePath $relative
     $url = "${scheme}://$authority$ftpDir/$remote"
     $curlArgs = @('--silent', '--show-error', '--fail', '--ftp-create-dirs')

@@ -27,14 +27,14 @@ admin_header('Testimonios','testimonials');
     <form method="post" class="form-grid"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?= (int)($edit['id']??0) ?>">
       <div class="full"><label>Nombre</label><input name="name" value="<?= e($edit['name']??'') ?>" required></div>
       <div><label>Idioma</label><select name="locale"><?php foreach(['es','en','pt','fr','it'] as $l): ?><option value="<?= $l ?>" <?= (($edit['locale']??'es')===$l)?'selected':'' ?>><?= strtoupper($l) ?></option><?php endforeach; ?></select></div>
-      <div><label>Calificaci?n</label><select name="rating"><?php for($i=5;$i>=1;$i--): ?><option value="<?= $i ?>" <?= ((int)($edit['rating']??5)===$i)?'selected':'' ?>><?= $i ?></option><?php endfor; ?></select></div>
+      <div><label>Calificación</label><select name="rating"><?php for($i=5;$i>=1;$i--): ?><option value="<?= $i ?>" <?= ((int)($edit['rating']??5)===$i)?'selected':'' ?>><?= $i ?></option><?php endfor; ?></select></div>
       <div class="full"><label>Mensaje</label><textarea name="message" required><?= e($edit['message']??'') ?></textarea></div>
       <div class="full"><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" name="active" <?= !isset($edit['active'])||$edit['active']?'checked':'' ?> style="width:auto"> Activo</label></div>
       <div class="full"><button class="btn btn-primary" type="submit">Guardar</button></div>
     </form>
   </div>
   <div class="card form-wrap admin-table-wrap"><h3>Listado</h3><table class="table"><tr><th>Nombre</th><th>Idioma</th><th>Rating</th><th></th></tr>
-    <?php foreach($rows as $r): ?><tr><td><?= e($r['name']) ?></td><td><?= e(strtoupper($r['locale'])) ?></td><td><?= (int)$r['rating'] ?>?</td><td style="white-space:nowrap"><a class="btn btn-ghost" href="?edit=<?= (int)$r['id'] ?>">Editar</a> <form method="post" style="display:inline" onsubmit="return confirm('?Eliminar?')"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn btn-ghost" type="submit">Eliminar</button></form></td></tr><?php endforeach; ?>
+    <?php foreach($rows as $r): ?><tr><td><?= e($r['name']) ?></td><td><?= e(strtoupper($r['locale'])) ?></td><td><?= (int)$r['rating'] ?> ★</td><td style="white-space:nowrap"><a class="btn btn-ghost" href="?edit=<?= (int)$r['id'] ?>">Editar</a> <form method="post" style="display:inline" onsubmit="return confirm('¿Eliminar¿')"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn btn-ghost" type="submit">Eliminar</button></form></td></tr><?php endforeach; ?>
     <?php if(!$rows): ?><tr><td colspan="4" class="muted">Sin testimonios</td></tr><?php endif; ?>
   </table></div>
 </div>

@@ -4,6 +4,7 @@ ini_set('default_charset', 'UTF-8');
 mb_internal_encoding('UTF-8');
 if (!headers_sent()) header('Content-Type: text/html; charset=UTF-8');
 $config = require __DIR__ . '/../config.php';
+require_once __DIR__ . '/content.php';
 session_start();
 
 function db(): PDO {

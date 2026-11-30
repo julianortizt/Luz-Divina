@@ -3,9 +3,9 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <div class="brand footer-brand"><?php if(!empty($config['site_logo'])): ?><img src="<?= e($config['site_logo']) ?>" alt="<?= e($config['app_name'] ?? 'Luz Divina') ?>" class="brand-logo"><?php else: ?><span class="brand-mark">?</span><?php endif; ?><div><strong><?= e($config['app_name'] ?? 'Luz Divina') ?></strong><small>Consultas Espirituales</small></div></div>
-      <p><?= e(t('footer.spiritual')) ?></p>
-      <p class="slogan-footer"><?= e(t('slogan')) ?></p>
+      <div class="brand footer-brand"><?php if(!empty($config['site_logo'])): ?><img src="<?= e($config['site_logo']) ?>" alt="<?= e($config['app_name'] ?? 'Luz Divina') ?>" class="brand-logo"><?php else: ?><span class="brand-mark">✦</span><?php endif; ?><div><strong><?= e($config['app_name'] ?? 'Luz Divina') ?></strong><small>Consultas Espirituales</small></div></div>
+      <p><?= e(c('footer_tagline')) ?></p>
+      <p class="slogan-footer"><?= e(c('footer_slogan')) ?></p>
     </div>
     <div>
       <h4><?= e(t('nav.services')) ?></h4>
@@ -30,7 +30,7 @@
 </footer>
 
 <?php if(!empty($config['cookie_notice_enabled'])): ?>
-<div class="cookie-banner" id="cookieBanner"><div class="container cookie-row"><p>Usamos cookies esenciales y, si lo aceptas, anal?ticas para mejorar tu experiencia. Consulta la <a href="/cookies.php?lang=<?= e($lang) ?>" style="color:var(--gold2)">pol?tica de cookies</a> y <a href="/privacidad.php?lang=<?= e($lang) ?>" style="color:var(--gold2)">privacidad</a>.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-ghost" id="cookieReject">Solo esenciales</button><button class="btn btn-primary" id="cookieAccept">Aceptar</button></div></div></div>
+<div class="cookie-banner" id="cookieBanner"><div class="container cookie-row"><p><?= e(c('cookie_text')) ?> <a href="/cookies.php?lang=<?= e($lang) ?>" style="color:var(--gold2)">Política de cookies</a> · <a href="/privacidad.php?lang=<?= e($lang) ?>" style="color:var(--gold2)">Privacidad</a></p><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-ghost" id="cookieReject">Solo esenciales</button><button class="btn btn-primary" id="cookieAccept">Aceptar</button></div></div></div>
 <script>(function(){var b=document.getElementById('cookieBanner');if(!b)return; var c=localStorage.getItem('cookie_consent')||localStorage.getItem('cookie_ok'); if(c){if(c==='1')c='all'; localStorage.setItem('cookie_consent',c); b.remove(); if(c==='all')window.__loadAnalytics&&window.__loadAnalytics(); return;} document.getElementById('cookieAccept').onclick=function(){localStorage.setItem('cookie_consent','all');b.remove();window.__loadAnalytics&&window.__loadAnalytics();}; document.getElementById('cookieReject').onclick=function(){localStorage.setItem('cookie_consent','essential');b.remove();};})();</script>
 <?php endif; ?>
 
@@ -53,9 +53,9 @@ $fStyle = function(string $k) use ($floatSide,$orders){
 
 <?php if(module_enabled('chat')): ?>
 <div class="chat-widget float-<?= e($floatSide) ?>" id="chatWidget" <?= $fStyle('chat') ?>>
-  <button class="chat-toggle" id="chatToggle" aria-label="Chat">?</button>
+  <button class="chat-toggle" id="chatToggle" aria-label="Chat">✦</button>
   <div class="chat-panel" id="chatPanel" aria-hidden="true">
-    <div class="chat-head"><strong><?= e(t('chat.title')) ?></strong><button id="chatClose">?</button></div>
+    <div class="chat-head"><strong><?= e(t('chat.title')) ?></strong><button id="chatClose">✕</button></div>
     <div class="chat-messages" id="chatMessages"><div class="msg bot"><?= e(t('chat.welcome')) ?></div></div>
     <form class="chat-form" id="chatForm">
       <input id="chatInput" type="text" placeholder="<?= e(t('chat.placeholder')) ?>" maxlength="600" required>

@@ -27,10 +27,10 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
           $clean[]=['type'=>$type,'id'=>$id,'name'=>$row['name_es'],'price'=>$price,'qty'=>$qty];
         }
         if(!$clean) throw new RuntimeException('No hay items válidos.');
-        $st=$db->prepare("INSERT INTO orders(customer_name,customer_email,customer_phone,customer_country,notes,total,status) VALUES(,,,,,, 'pending')");
+        $st=$db->prepare("INSERT INTO orders(customer_name,customer_email,customer_phone,customer_country,notes,total,status) VALUES(?,?,?,?,?,?, 'pending')");
         $st->execute([$name,$email,$phone,$country,$notes,$total]);
         $orderId=(int)$db->lastInsertId();
-        $sti=$db->prepare("INSERT INTO order_items(order_id,item_type,item_id,name,price,qty) VALUES(,,,,,)");
+        $sti=$db->prepare("INSERT INTO order_items(order_id,item_type,item_id,name,price,qty) VALUES(?,?,?,?,?,?)");
         foreach($clean as $it){ $sti->execute([$orderId,$it['type'],$it['id'],$it['name'],$it['price'],$it['qty']]); }
         $db->commit();
         $ok=true;
@@ -49,7 +49,7 @@ require_once __DIR__ . '/includes/header.php'; ?>
   <div class="form-wrap reveal">
     <h2 style="font-size:1.7rem"><?= e(t('checkout.title')) ?></h2>
     <?php if($ok): ?><div class="notice ok"><?= e(t('checkout.success')) ?></div><script>localStorage.removeItem('luzdivina_cart');</script><?php endif; ?><?php if($err): ?><div class="notice err"><?= e($err) ?></div><?php endif; ?><form method="post" id="checkoutForm" class="form-grid">
-      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"
+      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
       <input type="hidden" name="items" id="orderItemsInput" value="[]">
       <div><label><?= e(t('booking.name')) ?></label><input name="name" required></div>
       <div><label><?= e(t('booking.email')) ?></label><input type="email" name="email" required></div>

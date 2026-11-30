@@ -14,8 +14,8 @@ function lang_name(string $l): string { return ['es'=>'ES','en'=>'EN','pt'=>'PT'
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <?php
-  $seoTitle = $pageTitle ?? ($config['app_name'] . ' | Lectura de Baraja Espa?ola');
-  $seoDesc = $pageDesc ?? 'Lectura de baraja espa?ola, gu?a espiritual, reservas y orientaci?n con amor, claridad y prop?sito.';
+  $seoTitle = $pageTitle ?? ($config['app_name'] . ' | Lectura de Baraja Española');
+  $seoDesc = $pageDesc ?? 'Lectura de baraja española, guía espiritual, reservas y orientación con amor, claridad y propósito.';
   $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
   $host = $_SERVER['HTTP_HOST'] ?? parse_url($config['app_url'] ?? '', PHP_URL_HOST) ?? 'localhost';
   $baseUrl = rtrim($config['app_url'] ?? ($scheme.'://'.$host), '/');
@@ -54,7 +54,7 @@ function lang_name(string $l): string { return ['es'=>'ES','en'=>'EN','pt'=>'PT'
       'url'=>$baseUrl,
       'image'=>$ogImg,
       'description'=>$seoDesc,
-      'areaServed'=>['ES','Latinoam?rica'],
+      'areaServed'=>['ES','Latinoamérica'],
       'availableLanguage'=>array_values(enabled_langs()),
       'sameAs'=>array_values(array_filter([$config['social_facebook']??'', $config['social_instagram']??'', $config['social_youtube']??'', $config['social_tiktok']??'', $config['social_x']??''])),
     ];
@@ -69,12 +69,12 @@ $themeMode = $config['theme_mode'] ?? 'celestial';
 $bar = preg_match('/^#[0-9a-fA-F]{6}$/',$config['theme_bar'] ?? '') ? $config['theme_bar'] : '#2a1b45';
 $gf = preg_match('/^#[0-9a-fA-F]{6}$/',$config['theme_grad_from'] ?? '') ? $config['theme_grad_from'] : '#8fd3ff';
 $gt = preg_match('/^#[0-9a-fA-F]{6}$/',$config['theme_grad_to'] ?? '') ? $config['theme_grad_to'] : '#2b184a';
-$textAlign = in_array($config['text_align'] ?? 'left',['left','center','justify'],true)?$config['text_align']:'left';
+$textAlign = (string)($config['text_align'] ?? 'left'); if(!in_array($textAlign,['left','center','justify'],true)) $textAlign='left';
 $textBold = !empty($config['text_bold']) ? '600' : '400';
-$btnAlign = in_array($config['layout_buttons_align'] ?? 'left',['left','center','right'],true)?$config['layout_buttons_align']:'left';
-$heroImg = in_array($config['layout_hero_image'] ?? 'right',['left','right'],true)?$config['layout_hero_image']:'right';
-$aboutImg = in_array($config['layout_about_image'] ?? 'left',['left','right'],true)?$config['layout_about_image']:'left';
-$svcImg = in_array($config['layout_service_images'] ?? 'top',['top','left'],true)?$config['layout_service_images']:'top';
+$btnAlign = (string)($config['layout_buttons_align'] ?? 'left'); if(!in_array($btnAlign,['left','center','right'],true)) $btnAlign='left';
+$heroImg = (string)($config['layout_hero_image'] ?? 'right'); if(!in_array($heroImg,['left','right'],true)) $heroImg='right';
+$aboutImg = (string)($config['layout_about_image'] ?? 'left'); if(!in_array($aboutImg,['left','right'],true)) $aboutImg='left';
+$svcImg = (string)($config['layout_service_images'] ?? 'top'); if(!in_array($svcImg,['top','left'],true)) $svcImg='top';
 $bodyStyle = "--bar-color:".e($bar).";--grad-from:".e($gf).";--grad-to:".e($gt).";--font-body:'".e($fontBody)."',sans-serif;--font-heading:'".e($fontHead)."',serif;--text-align:".e($textAlign).";--text-weight:".e($textBold).";";
 $layoutClass = 'layout-btn-'.$btnAlign.' layout-hero-'.$heroImg.' layout-about-'.$aboutImg.' layout-service-'.$svcImg;
 ?>

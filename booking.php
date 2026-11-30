@@ -15,7 +15,7 @@ if(module_enabled('booking_form') && $_SERVER['REQUEST_METHOD']==='POST'){
     else {
       try{
         $dt = $date!=='' ? date('Y-m-d H:i:s', strtotime($date)) : null;
-        $st=db()->prepare("INSERT INTO bookings(service_id,name,email,phone,preferred_date,message,status) VALUES(,,,,,, 'new')");
+        $st=db()->prepare("INSERT INTO bookings(service_id,name,email,phone,preferred_date,message,status) VALUES(?,?,?,?,?,?, 'new')");
         $st->execute([($service_id ?: null),$name,$email,$phone,$dt,$msg]);
         $ok=true;
       }catch(Throwable $e){ $err='No se pudo guardar la reserva. Intenta de nuevo.'; }
@@ -28,12 +28,12 @@ function L($arr,$lang,$key){ $k=$key.'_'.$lang; return $arr[$k] ?: ($arr[$key.'_
 $wa = preg_replace('/\D+/', '', $config['whatsapp_number'] ?? '');
 $waMsg = urlencode($config['whatsapp_message'] ?? 'Hola, deseo reservar una consulta.');
 ?>
-<section class="page-hero"><div class="container"><span class="badge"><?= e(t('section.booking')) ?></span><h1><?= e(t('section.booking')) ?></h1><p><?= e(t('services.lead')) ?></p></div></section>
+<section class="page-hero"><div class="container"><span class="badge"><?= e(t('section.booking')) ?></span><h1><?= e(t('section.booking')) ?></h1><p><?= e(c('booking_page_lead')) ?></p></div></section>
 <section class="section"><div class="container grid-2">
   <div class="form-wrap reveal">
     <?php if(module_enabled('booking_whatsapp')): ?>
-      <div class="notice ok" style="margin-bottom:1rem">Reserva rápida por WhatsApp. Te atenderemos personalmente para coordinar tu consulta.</div>
-      <a class="btn btn-primary" href="https://wa.me/<?= e($wa) ?>text=<?= $waMsg ?>" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+      <div class="notice ok" style="margin-bottom:1rem"><?= e(c('booking_notice')) ?></div>
+      <a class="btn btn-primary" href="https://wa.me/<?= e($wa) ?>?text=<?= $waMsg ?>" target="_blank" rel="noopener"><?= e(c('booking_whatsapp_button')) ?></a>
       <?php if(module_enabled('booking_form')): ?><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:1.5rem 0"><?php endif; ?><?php endif; ?><?php if(module_enabled('booking_form')): ?>
       <?php if($ok): ?><div class="notice ok"><?= e(t('booking.success')) ?></div><?php endif; ?><?php if($err): ?><div class="notice err"><?= e($err) ?></div><?php endif; ?><form method="post" class="form-grid">
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
@@ -47,8 +47,8 @@ $waMsg = urlencode($config['whatsapp_message'] ?? 'Hola, deseo reservar una cons
       </form>
     <?php endif; ?></div>
   <div class="reveal">
-    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80" alt="Lectura espiritual" style="border-radius:24px;border:1px solid var(--line);min-height:420px;object-fit:cover;width:100%">
-    <div class="slogan-box" style="margin-top:1rem"><p><?= e(t('slogan')) ?></p></div>
+    <img src="<?= e(c('booking_page_image')) ?>" alt="Lectura espiritual" style="border-radius:24px;border:1px solid var(--line);min-height:420px;object-fit:cover;width:100%">
+    <div class="slogan-box" style="margin-top:1rem"><p><?= nl2br(e(c('home_slogan'))) ?></p></div>
   </div>
 </div></section>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

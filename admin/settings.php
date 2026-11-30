@@ -4,8 +4,8 @@ $configFile = __DIR__ . '/../config.php';
 $config = require $configFile;
 $msg=''; $err='';
 $moduleDefs = [
-  'services'=>'M?dulo Servicios','shop'=>'M?dulo Tienda','booking_whatsapp'=>'Reservas por WhatsApp','booking_form'=>'Formulario de reservas','about'=>'M?dulo Nosotros','contact'=>'M?dulo Contacto','chat'=>'Asistente IA',
-  'home_services'=>'Inicio: secci?n Servicios','home_shop'=>'Inicio: secci?n Tienda','home_about'=>'Inicio: secci?n Nosotros','home_testimonials'=>'Inicio: secci?n Testimonios','home_faq'=>'Inicio: secci?n FAQ','home_contact'=>'Inicio: bloque Contacto'
+  'services'=>'Módulo Servicios','shop'=>'Módulo Tienda','booking_whatsapp'=>'Reservas por WhatsApp','booking_form'=>'Formulario de reservas','about'=>'Módulo Nosotros','contact'=>'Módulo Contacto','chat'=>'Asistente IA',
+  'home_services'=>'Inicio: sección Servicios','home_shop'=>'Inicio: sección Tienda','home_about'=>'Inicio: sección Nosotros','home_testimonials'=>'Inicio: sección Testimonios','home_faq'=>'Inicio: sección FAQ','home_contact'=>'Inicio: bloque Contacto'
 ];
 $allLangs = $config['supported_langs'] ?? ['es','en','pt','fr','it'];
 $allowedFonts = ['Manrope','Lora','Merriweather','Poppins','Montserrat','Cinzel','Playfair Display'];
@@ -78,45 +78,45 @@ admin_header('Ajustes','settings');
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
     <div class="full"><label>Nombre del sitio</label><input name="app_name" value="<?= e($config['app_name']) ?>"></div>
     <div class="full"><label>Logo del sitio (URL o subir archivo)</label><input name="site_logo" value="<?= e($config['site_logo'] ?? '') ?>" placeholder="/assets/img/logo.png o https://..."><input type="file" name="site_logo_file" accept=".png,.jpg,.jpeg,.webp,.svg" style="margin-top:.5rem"><?php if(!empty($config['site_logo'])): ?><div style="margin-top:.5rem"><img src="<?= e($config['site_logo']) ?>" alt="Logo" style="max-height:56px;border-radius:8px;border:1px solid rgba(255,255,255,.15);padding:.25rem;background:rgba(255,255,255,.03)"></div><?php endif; ?></div>
-    <div class="full"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="cookie_notice_enabled" <?= !empty($config['cookie_notice_enabled'])?'checked':'' ?> style="width:auto"> Mostrar aviso de cookies/privacidad (recomendado Espa?a/UE)</label></div>
+    <div class="full"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="cookie_notice_enabled" <?= !empty($config['cookie_notice_enabled'])?'checked':'' ?> style="width:auto"> Mostrar aviso de cookies/privacidad (recomendado España/UE)</label></div>
     <div><label>Google Analytics 4 ID</label><input name="ga4_id" value="<?= e($config['ga4_id'] ?? '') ?>" placeholder="G-XXXXXXXXXX"></div>
     <div><label>Meta Pixel ID</label><input name="meta_pixel_id" value="<?= e($config['meta_pixel_id'] ?? '') ?>" placeholder="1234567890"></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Constructor visual (layout)</h3><p class="muted">Juega con la ubicaci?n de botones e im?genes.</p></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Constructor visual (layout)</h3><p class="muted">Juega con la ubicación de botones e imágenes.</p></div>
     <div class="full"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="layout_builder" <?= !empty($config['layout_builder'])?'checked':'' ?> style="width:auto"> Activar constructor visual</label></div>
-    <div><label>Alineaci?n de botones</label><select name="layout_buttons_align"><?php foreach(['left'=>'Izquierda','center'=>'Centro','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_buttons_align']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Alineación de botones</label><select name="layout_buttons_align"><?php foreach(['left'=>'Izquierda','center'=>'Centro','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_buttons_align']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Imagen Hero</label><select name="layout_hero_image"><?php foreach(['right'=>'Derecha','left'=>'Izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_hero_image']??'right')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
-    <div><label>Imagen secci?n Nosotros</label><select name="layout_about_image"><?php foreach(['left'=>'Izquierda','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_about_image']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
-    <div><label>Im?genes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galer?a)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Imagen sección Nosotros</label><select name="layout_about_image"><?php foreach(['left'=>'Izquierda','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_about_image']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Im?genes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galería)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Define lado y orden vertical (1 = m?s abajo).</p></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Define lado y orden vertical (1 = más abajo).</p></div>
     <div><label>Lado de botones flotantes</label><select name="float_side"><?php foreach(['right'=>'Derecha','left'=>'Izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['float_side']??'right')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Orden WhatsApp</label><input type="number" min="1" max="6" name="float_whatsapp_order" value="<?= e((string)($config['float_whatsapp_order']??1)) ?>"></div>
     <div><label>Orden Chat IA</label><input type="number" min="1" max="6" name="float_chat_order" value="<?= e((string)($config['float_chat_order']??2)) ?>"></div>
     <div><label>Orden Messenger</label><input type="number" min="1" max="6" name="float_messenger_order" value="<?= e((string)($config['float_messenger_order']??3)) ?>"></div>
 
-    <div><label>WhatsApp (solo d?gitos, con pa?s)</label><input name="whatsapp_number" value="<?= e($config['whatsapp_number']) ?>"></div>
-    <div class="full"><label>Idiomas habilitados (Espa?ol siempre activo)</label>
+    <div><label>WhatsApp (solo dígitos, con país)</label><input name="whatsapp_number" value="<?= e($config['whatsapp_number']) ?>"></div>
+    <div class="full"><label>Idiomas habilitados (Español siempre activo)</label>
       <div style="display:flex;flex-wrap:wrap;gap:.8rem;padding:.6rem 0">
         <?php $enabledLangs = $config['enabled_langs'] ?? ['es']; foreach($allLangs as $l): $isEs = $l==='es'; $checked = $isEs || in_array($l,$enabledLangs,true); ?>
           <label style="display:flex;gap:.4rem;align-items:center;font-weight:600"><input type="checkbox" name="enabled_langs[]" value="<?= e($l) ?>" <?= $checked?'checked':'' ?> <?= $isEs?'disabled':'' ?> style="width:auto"> <?= strtoupper(e($l)) ?><?= $isEs?' (base)':'' ?></label>
           <?php if($isEs): ?><input type="hidden" name="enabled_langs[]" value="es"><?php endif; ?>
         <?php endforeach; ?>
       </div>
-      <small class="muted">Los idiomas deshabilitados no aparecer?n en el selector del sitio.</small>
+      <small class="muted">Los idiomas deshabilitados no aparecerán en el selector del sitio.</small>
     </div>
     <div class="full"><label>Mensaje inicial WhatsApp</label><input name="whatsapp_message" value="<?= e($config['whatsapp_message']) ?>"></div>
     <div class="full"><label>Groq API Key (asistente IA)</label><input name="groq_api_key" value="<?= e($config['groq_api_key'] ?? '') ?>" placeholder="gsk_..."></div>
     <div><label>Modelo Groq</label><input name="groq_model" value="<?= e($config['groq_model'] ?? 'llama-3.3-70b-versatile') ?>" placeholder="llama-3.3-70b-versatile"></div>
     <div class="full"><label>Fondo del sitio</label><select name="theme_mode"><option value="celestial" <?= ($config['theme_mode'] ?? 'celestial')==='celestial'?'selected':'' ?>>Degradado (colores personalizados)</option><option value="image" <?= ($config['theme_mode'] ?? '')==='image'?'selected':'' ?>>Imagen de fondo (fondo celestial)</option></select></div>
-    <div><label>Color barra/navegaci?n</label><input type="color" name="theme_bar" value="<?= e($config['theme_bar'] ?? '#2a1b45') ?>" style="height:46px;padding:.3rem"></div>
+    <div><label>Color barra/navegación</label><input type="color" name="theme_bar" value="<?= e($config['theme_bar'] ?? '#2a1b45') ?>" style="height:46px;padding:.3rem"></div>
     <div><label>Degradado desde</label><input type="color" name="theme_grad_from" value="<?= e($config['theme_grad_from'] ?? '#8fd3ff') ?>" style="height:46px;padding:.3rem"></div>
     <div><label>Degradado hasta</label><input type="color" name="theme_grad_to" value="<?= e($config['theme_grad_to'] ?? '#2b184a') ?>" style="height:46px;padding:.3rem"></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Tipograf?a y formato de texto</h3></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Tipografía y formato de texto</h3></div>
     <div><label>Fuente del cuerpo</label><select name="font_body"><?php foreach($allowedFonts as $f): ?><option value="<?= e($f) ?>" <?= ($config['font_body']??'Manrope')===$f?'selected':'' ?>><?= e($f) ?></option><?php endforeach; ?></select></div>
-    <div><label>Fuente de t?tulos</label><select name="font_heading"><?php foreach($allowedFonts as $f): ?><option value="<?= e($f) ?>" <?= ($config['font_heading']??'Cinzel')===$f?'selected':'' ?>><?= e($f) ?></option><?php endforeach; ?></select></div>
-    <div><label>Alineaci?n global</label><select name="text_align"><?php foreach(['left'=>'Izquierda','center'=>'Centrado','justify'=>'Justificado'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['text_align']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Fuente de títulos</label><select name="font_heading"><?php foreach($allowedFonts as $f): ?><option value="<?= e($f) ?>" <?= ($config['font_heading']??'Cinzel')===$f?'selected':'' ?>><?= e($f) ?></option><?php endforeach; ?></select></div>
+    <div><label>Alineación global</label><select name="text_align"><?php foreach(['left'=>'Izquierda','center'=>'Centrado','justify'=>'Justificado'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['text_align']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div style="display:flex;align-items:end"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="text_bold" <?= !empty($config['text_bold'])?'checked':'' ?> style="width:auto"> Aplicar negrita global</label></div>
 
     <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Messenger y redes sociales</h3></div>
@@ -128,7 +128,7 @@ admin_header('Ajustes','settings');
     <div><label>TikTok URL</label><input name="social_tiktok" value="<?= e($config['social_tiktok'] ?? '') ?>"></div>
     <div><label>X/Twitter URL</label><input name="social_x" value="<?= e($config['social_x'] ?? '') ?>"></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">M?dulos visibles en frontend</h3><p class="muted" style="margin-bottom:.5rem">Marca los m?dulos/secciones que quieres mostrar.</p></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Módulos visibles en frontend</h3><p class="muted" style="margin-bottom:.5rem">Marca los m?dulos/secciones que quieres mostrar.</p></div>
     <?php foreach($moduleDefs as $k=>$label): $checked = !isset($config['modules'][$k]) || !empty($config['modules'][$k]); ?>
       <div class="full" style="padding:.35rem 0"><label style="display:flex;gap:.6rem;align-items:center;font-weight:600"><input type="checkbox" name="modules[<?= e($k) ?>]" <?= $checked?'checked':'' ?> style="width:auto"> <?= e($label) ?></label></div>
     <?php endforeach; ?>
