@@ -99,6 +99,13 @@ powershell -ExecutionPolicy Bypass -File deploy\free-hosting\build-package.ps1
 
 El paquete incluye `config.php` e `install.php` sanitizados, `database-import.sql` y `INSTRUCCIONES.txt`. Guía completa: [`deploy/free-hosting/DEPLOYMENT.md`](deploy/free-hosting/DEPLOYMENT.md).
 
+Deploy por FTP desde un archivo local `.ftp` (plantilla en `deploy/free-hosting/ftp.example`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\free-hosting\deploy-ftp.ps1 -AccessFile C:\Users\Julian\Desktop\.ftp
+```
+
+
 > Vercel, GitHub Pages y Cloud SQL no son opciones gratuitas válidas para este sistema completo.
 
 ## Despliegue Docker (Cloud Run / Railway / Render)

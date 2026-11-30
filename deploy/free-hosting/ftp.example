@@ -1,0 +1,23 @@
+# Copia este archivo como .ftp en tu escritorio y rellena tus valores reales.
+# No subas .ftp a GitHub. No pegues tus passwords en el chat.
+
+FTP_HOST=ftpupload.net
+FTP_PORT=21
+FTP_USER=if0_tuusuario
+FTP_PASS=tu_password_ftp
+FTP_DIR=/htdocs
+FTP_SSL=false
+
+SITE_URL=https://tu-subdominio.infinityfreeapp.com
+
+# Datos de la base creada en el panel de InfinityFree.
+DB_HOST=sqlxxx.infinityfree.com
+DB_PORT=3306
+DB_NAME=if0_tuusuario_luzdivina
+DB_USER=if0_tuusuario
+DB_PASS=tu_password_bd
+
+ADMIN_EMAIL=tu-email-real
+ADMIN_PASSWORD=tu-password-admin-seguro
+WHATSAPP_NUMBER=34000000000
+GROQ_API_KEY=

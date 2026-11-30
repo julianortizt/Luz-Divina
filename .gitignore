@@ -21,3 +21,6 @@ Thumbs.db
 
 # Paquetes generados para despliegue
 *.zip
+
+# Accesos FTP locales (nunca versionar)
+.ftp

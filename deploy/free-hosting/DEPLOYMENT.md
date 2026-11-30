@@ -12,6 +12,16 @@ powershell -ExecutionPolicy Bypass -File deploy\free-hosting\build-package.ps1
 
 Se crea `luz-divina-infinityfree.zip` en la raíz. El ZIP **no incluye** `config.php` real, `install.php` real, `_chk2.php`, `.git`, `.env`, `data/` ni subidas. En su lugar incluye un `config.php` con valores de ejemplo y un `install.php` sanitizado.
 
+### Deploy automático por FTP
+
+Copia `deploy/free-hosting/ftp.example` como `.ftp` en tu escritorio, rellena tus datos y ejecuta:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\free-hosting\deploy-ftp.ps1 -AccessFile C:\Users\Julian\Desktop\.ftp
+```
+
+El script sube el ZIP extraído, ejecuta el instalador si incluyes los datos de BD, borra `install.php` y verifica las URLs principales. No imprime contraseñas.
+
 ## 2. Crear cuenta y base de datos
 
 1. Regístrate en https://www.infinityfree.com.
