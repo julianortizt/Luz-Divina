@@ -100,7 +100,7 @@ admin_header('Ajustes','settings');
     <div><label>Imagen sección Nosotros</label><select name="layout_about_image"><?php foreach(['left'=>'Izquierda','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_about_image']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Imágenes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galería)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Elige la esquina de cada botón y su orden de apilado (1 = más pegado a esa esquina).</p></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Elige la esquina de cada botón. Los que comparten esquina se apilan automáticamente, uno encima de otro, sin superponerse.</p></div>
     <?php
       $floatPositions = ['bottom-right'=>'Abajo a la derecha','bottom-left'=>'Abajo a la izquierda','top-right'=>'Arriba a la derecha','top-left'=>'Arriba a la izquierda'];
       $legacyFloatPosition = $config['float_position'] ?? (($config['float_side'] ?? 'right') === 'left' ? 'bottom-left' : 'bottom-right');
@@ -113,9 +113,9 @@ admin_header('Ajustes','settings');
     <?php foreach($floatButtonPositions as $fieldName => $field): ?>
       <div><label><?= e($field['label']) ?></label><select name="<?= e($fieldName) ?>"><?php foreach($floatPositions as $k=>$v): ?><option value="<?= $k ?>" <?= $field['value']===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <?php endforeach; ?>
-    <div><label>Orden WhatsApp</label><input type="number" min="1" max="6" name="float_whatsapp_order" value="<?= e((string)($config['float_whatsapp_order']??1)) ?>"></div>
-    <div><label>Orden Chat IA</label><input type="number" min="1" max="6" name="float_chat_order" value="<?= e((string)($config['float_chat_order']??2)) ?>"></div>
-    <div><label>Orden Messenger</label><input type="number" min="1" max="6" name="float_messenger_order" value="<?= e((string)($config['float_messenger_order']??3)) ?>"></div>
+    <div><label>Pila WhatsApp (1 = más cerca de la esquina)</label><input type="number" min="1" max="6" name="float_whatsapp_order" value="<?= e((string)($config['float_whatsapp_order']??1)) ?>"></div>
+    <div><label>Pila Chat IA (1 = más cerca de la esquina)</label><input type="number" min="1" max="6" name="float_chat_order" value="<?= e((string)($config['float_chat_order']??2)) ?>"></div>
+    <div><label>Pila Messenger (1 = más cerca de la esquina)</label><input type="number" min="1" max="6" name="float_messenger_order" value="<?= e((string)($config['float_messenger_order']??3)) ?>"></div>
 
     <div><label>WhatsApp (solo dígitos, con país)</label><input name="whatsapp_number" value="<?= e($config['whatsapp_number']) ?>"></div>
     <div class="full"><label>Idiomas habilitados (Español siempre activo)</label>
@@ -143,7 +143,10 @@ admin_header('Ajustes','settings');
 
     <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Messenger y redes sociales</h3></div>
     <div style="display:flex;align-items:end"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="messenger_enabled" <?= !empty($config['messenger_enabled'])?'checked':'' ?> style="width:auto"> Activar chat Messenger</label></div>
-    <div><label>Messenger Page (usuario o ID)</label><input name="messenger_page" value="<?= e($config['messenger_page'] ?? '') ?>" placeholder="ej: luzdivina"></div>
+    <div><label>Messenger (usuario, ID o enlace)</label><input name="messenger_page" value="<?= e($config['messenger_page'] ?? '') ?>" placeholder="ej: luzdivina o https://m.me/luzdivina"></div>
+    <?php if(!empty($config['messenger_enabled']) && trim((string)($config['messenger_page'] ?? '')) === '' && trim((string)($config['social_facebook'] ?? '')) === ''): ?>
+      <div class="full"><p class="notice err" style="margin:0">Para que aparezca el botón de Messenger, escribe el usuario de la página (ej. <code>luzdivina</code>) o un enlace como <code>https://m.me/luzdivina</code>.</p></div>
+    <?php endif; ?>
     <div class="full"><label>Facebook URL</label><input name="social_facebook" value="<?= e($config['social_facebook'] ?? '') ?>" placeholder="https://facebook.com/..."></div>
     <div class="full"><label>Instagram URL</label><input name="social_instagram" value="<?= e($config['social_instagram'] ?? '') ?>" placeholder="https://instagram.com/..."></div>
     <div class="full"><label>YouTube / Canal URL</label><input name="social_youtube" value="<?= e($config['social_youtube'] ?? '') ?>" placeholder="https://youtube.com/@..."></div>

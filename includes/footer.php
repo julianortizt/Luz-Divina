@@ -51,10 +51,52 @@ $orders = [
   'chat' => max(1,min(6,(int)($config['float_chat_order'] ?? 2))),
   'messenger' => max(1,min(6,(int)($config['float_messenger_order'] ?? 3))),
 ];
-$fStyle = function(string $k) use ($floatSide,$floatVertical,$orders){
-  $offset = 20 + (($orders[$k]-1) * 72);
-  $side = $floatSide($k);
-  $vertical = $floatVertical($k);
+
+$messengerRaw = trim((string)($config['messenger_page'] ?? ''));
+$messengerUrl = '';
+if (!empty($config['messenger_enabled'])) {
+  if ($messengerRaw !== '') {
+    if (preg_match('~^https?://~i', $messengerRaw)) {
+      $messengerUrl = $messengerRaw;
+    } else {
+      $mp = preg_replace('/[^a-zA-Z0-9.\-_]/', '', $messengerRaw);
+      if ($mp !== '') $messengerUrl = 'https://m.me/' . $mp;
+    }
+  } elseif (!empty($config['social_facebook'])) {
+    if (preg_match('~facebook\.com/([A-Za-z0-9._-]+)~i', (string)$config['social_facebook'], $m)) {
+      $handle = $m[1];
+      if (!in_array(strtolower($handle), ['pages','profile.php','people','groups','watch','marketplace','share'], true)) {
+        $messengerUrl = 'https://m.me/' . $handle;
+      }
+    }
+  }
+}
+$showMessenger = $messengerUrl !== '';
+$chatEnabled = module_enabled('chat');
+
+// Agrupa los botones visibles por esquina y los apila sin solaparse.
+$visibleButtons = ['whatsapp'];
+if ($showMessenger) $visibleButtons[] = 'messenger';
+if ($chatEnabled) $visibleButtons[] = 'chat';
+$priority = ['whatsapp' => 0, 'messenger' => 1, 'chat' => 2];
+$groups = [];
+foreach ($visibleButtons as $button) {
+  $groups[$floatPosition($button)][] = $button;
+}
+$slots = [];
+foreach ($groups as $positionButtons) {
+  usort($positionButtons, function(string $a, string $b) use ($orders, $priority): int {
+    $cmp = $orders[$a] <=> $orders[$b];
+    return $cmp !== 0 ? $cmp : ($priority[$a] <=> $priority[$b]);
+  });
+  foreach ($positionButtons as $index => $button) {
+    $slots[$button] = $index;
+  }
+}
+$fStyle = function(string $button) use ($floatSide,$floatVertical,$slots){
+  $offset = 20 + (($slots[$button] ?? 0) * 72);
+  $side = $floatSide($button);
+  $vertical = $floatVertical($button);
   $opposite = $vertical === 'top' ? 'bottom' : 'top';
   return "style=\"$side:20px;$vertical:{$offset}px;$opposite:auto\"";
 };
@@ -63,7 +105,7 @@ $fStyle = function(string $k) use ($floatSide,$floatVertical,$orders){
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M19.11 17.53c-.27-.14-1.6-.79-1.84-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47l-.52-.01c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29 0 1.35.98 2.66 1.12 2.84.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.58.66.21 1.26.18 1.73.11.53-.08 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32zM16.03 3C8.84 3 3 8.58 3 15.45c0 2.46.76 4.74 2.06 6.66L3.7 29l7.2-1.87a13.46 13.46 0 0 0 5.13 1c7.19 0 13.03-5.58 13.03-12.45C29.06 8.58 23.22 3 16.03 3zm0 22.52c-1.62 0-3.21-.42-4.6-1.22l-.33-.19-4.28 1.11 1.14-4.06-.22-.34a10.18 10.18 0 0 1-1.6-5.37c0-5.63 4.74-10.21 10.89-10.21 5.99 0 10.89 4.58 10.89 10.21 0 5.64-4.9 10.07-10.89 10.07z"/></svg>
 </a>
 
-<?php if(module_enabled('chat')): ?>
+<?php if($chatEnabled): ?>
 <div class="chat-widget float-<?= e($floatSide('chat')) ?> pos-<?= e($floatVertical('chat')) ?>" id="chatWidget" <?= $fStyle('chat') ?>>
   <button class="chat-toggle" id="chatToggle" aria-label="Chat">✦</button>
   <div class="chat-panel" id="chatPanel" aria-hidden="true">
@@ -77,8 +119,8 @@ $fStyle = function(string $k) use ($floatSide,$floatVertical,$orders){
 </div>
 <?php endif; ?>
 
-<?php if(!empty($config['messenger_enabled']) && !empty($config['messenger_page'])): $mp = preg_replace('/[^a-zA-Z0-9.\-_]/','', $config['messenger_page']); ?>
-<a class="messenger-float float-<?= e($floatSide('messenger')) ?>" <?= $fStyle('messenger') ?> href="https://m.me/<?= e($mp) ?>" target="_blank" rel="noopener" aria-label="Messenger">
+<?php if($showMessenger): ?>
+<a class="messenger-float float-<?= e($floatSide('messenger')) ?>" <?= $fStyle('messenger') ?> href="<?= e($messengerUrl) ?>" target="_blank" rel="noopener" aria-label="Messenger">
   <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.506 3.727 7.21V22l3.405-1.869c.91.252 1.874.389 2.868.389 5.523 0 10-4.145 10-9.262C22 6.145 17.523 2 12 2zm.995 12.468l-2.548-2.718-4.973 2.718 5.47-5.807 2.611 2.718 4.91-2.718-5.47 5.807z"/></svg>
 </a>
 <?php endif; ?>
