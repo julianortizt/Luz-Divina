@@ -64,6 +64,7 @@ return [
   'layout_service_images' => 'top',
 
   'float_side' => 'right',
+  'float_position' => 'bottom-right',
   'float_whatsapp_order' => 1,
   'float_messenger_order' => 2,
   'float_chat_order' => 3,

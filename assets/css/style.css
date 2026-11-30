@@ -175,6 +175,8 @@ table{display:block;overflow-x:auto}
 /* Floating buttons positioning */
 .wa-float.float-left,.messenger-float.float-left,.chat-widget.float-left{left:20px !important;right:auto !important}
 .wa-float.float-right,.messenger-float.float-right,.chat-widget.float-right{right:20px !important;left:auto !important}
+.chat-widget.float-left .chat-panel{right:auto;left:0}
+.chat-widget.pos-top .chat-panel{bottom:auto;top:72px}
 @media (max-width:680px){
   .wa-float.float-left,.messenger-float.float-left,.chat-widget.float-left{left:14px !important}
   .wa-float.float-right,.messenger-float.float-right,.chat-widget.float-right{right:14px !important}

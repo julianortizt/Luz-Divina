@@ -83,6 +83,13 @@ $config['float_messenger_order'] = env_int(['FLOAT_MESSENGER_ORDER'], 2, 1, 6);
 $config['float_chat_order'] = env_int(['FLOAT_CHAT_ORDER'], 3, 1, 6);
 $config['float_side'] = in_array(env_first(['FLOAT_SIDE'], 'right'), ['left', 'right'], true)
     ? env_first(['FLOAT_SIDE'], 'right') : 'right';
+$floatPosition = env_first(['FLOAT_POSITION'], '');
+if (in_array($floatPosition, ['bottom-right', 'bottom-left', 'top-right', 'top-left'], true)) {
+    $config['float_position'] = $floatPosition;
+    $config['float_side'] = str_ends_with($floatPosition, 'left') ? 'left' : 'right';
+} else {
+    $config['float_position'] = $config['float_side'] === 'left' ? 'bottom-left' : 'bottom-right';
+}
 
 $modules = $config['modules'];
 $enabledModules = env_first(['ENABLED_MODULES'], '');

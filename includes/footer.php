@@ -35,16 +35,22 @@
 <?php endif; ?>
 
 <?php
-$floatSide = ($config['float_side'] ?? 'right') === 'left' ? 'left' : 'right';
+$floatPositions = ['bottom-right','bottom-left','top-right','top-left'];
+$floatPosition = (string)($config['float_position'] ?? '');
+if (!in_array($floatPosition, $floatPositions, true)) {
+  $floatPosition = (($config['float_side'] ?? 'right') === 'left') ? 'bottom-left' : 'bottom-right';
+}
+$floatSide = str_ends_with($floatPosition, 'left') ? 'left' : 'right';
+$floatVertical = str_starts_with($floatPosition, 'top') ? 'top' : 'bottom';
 $orders = [
   'whatsapp' => max(1,min(6,(int)($config['float_whatsapp_order'] ?? 1))),
   'chat' => max(1,min(6,(int)($config['float_chat_order'] ?? 2))),
   'messenger' => max(1,min(6,(int)($config['float_messenger_order'] ?? 3))),
 ];
-$fStyle = function(string $k) use ($floatSide,$orders){
-  $bottom = 20 + (($orders[$k]-1) * 72);
-  $side = $floatSide . ':20px;';
-  return "style=\"$side bottom:{$bottom}px\"";
+$fStyle = function(string $k) use ($floatSide,$floatVertical,$orders){
+  $offset = 20 + (($orders[$k]-1) * 72);
+  $opposite = $floatVertical === 'top' ? 'bottom' : 'top';
+  return "style=\"$floatSide:20px;$floatVertical:{$offset}px;$opposite:auto\"";
 };
 ?>
 <a class="wa-float float-<?= e($floatSide) ?>" <?= $fStyle('whatsapp') ?> href="https://wa.me/<?= e($wa) ?>?text=<?= $waMsg ?>" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -52,7 +58,7 @@ $fStyle = function(string $k) use ($floatSide,$orders){
 </a>
 
 <?php if(module_enabled('chat')): ?>
-<div class="chat-widget float-<?= e($floatSide) ?>" id="chatWidget" <?= $fStyle('chat') ?>>
+<div class="chat-widget float-<?= e($floatSide) ?> pos-<?= e($floatVertical) ?>" id="chatWidget" <?= $fStyle('chat') ?>>
   <button class="chat-toggle" id="chatToggle" aria-label="Chat">✦</button>
   <div class="chat-panel" id="chatPanel" aria-hidden="true">
     <div class="chat-head"><strong><?= e(t('chat.title')) ?></strong><button id="chatClose">✕</button></div>

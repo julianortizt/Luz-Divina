@@ -58,7 +58,14 @@ if($_SERVER['REQUEST_METHOD']==='POST' && csrf_check($_POST['csrf'] ?? '')){
   $config['layout_about_image'] = in_array($_POST['layout_about_image'] ?? '', ['left','right'], true) ? $_POST['layout_about_image'] : 'left';
   $config['layout_service_images'] = in_array($_POST['layout_service_images'] ?? '', ['top','left'], true) ? $_POST['layout_service_images'] : 'top';
 
-  $config['float_side'] = in_array($_POST['float_side'] ?? '', ['left','right'], true) ? $_POST['float_side'] : 'right';
+  $floatPositions = ['bottom-right','bottom-left','top-right','top-left'];
+  $floatPosition = $_POST['float_position'] ?? '';
+  if(!in_array($floatPosition, $floatPositions, true)){
+    $legacySide = in_array($_POST['float_side'] ?? '', ['left','right'], true) ? $_POST['float_side'] : ($config['float_side'] ?? 'right');
+    $floatPosition = $legacySide === 'left' ? 'bottom-left' : 'bottom-right';
+  }
+  $config['float_position'] = $floatPosition;
+  $config['float_side'] = str_ends_with($floatPosition, 'left') ? 'left' : 'right';
   foreach(['float_whatsapp_order','float_messenger_order','float_chat_order'] as $k){ $v=(int)($_POST[$k] ?? 1); $config[$k]=max(1,min(6,$v)); }
 
   $config['modules'] = $config['modules'] ?? [];
@@ -89,8 +96,9 @@ admin_header('Ajustes','settings');
     <div><label>Imagen sección Nosotros</label><select name="layout_about_image"><?php foreach(['left'=>'Izquierda','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_about_image']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Imágenes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galería)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Define lado y orden vertical (1 = más abajo).</p></div>
-    <div><label>Lado de botones flotantes</label><select name="float_side"><?php foreach(['right'=>'Derecha','left'=>'Izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['float_side']??'right')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Elige la esquina donde aparecen y su orden de apilado (1 = más pegado a esa esquina).</p></div>
+    <?php $floatPositions = ['bottom-right'=>'Abajo a la derecha','bottom-left'=>'Abajo a la izquierda','top-right'=>'Arriba a la derecha','top-left'=>'Arriba a la izquierda']; $currentFloatPosition = $config['float_position'] ?? (($config['float_side'] ?? 'right') === 'left' ? 'bottom-left' : 'bottom-right'); ?>
+    <div><label>Ubicación de botones flotantes</label><select name="float_position"><?php foreach($floatPositions as $k=>$v): ?><option value="<?= $k ?>" <?= $currentFloatPosition===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Orden WhatsApp</label><input type="number" min="1" max="6" name="float_whatsapp_order" value="<?= e((string)($config['float_whatsapp_order']??1)) ?>"></div>
     <div><label>Orden Chat IA</label><input type="number" min="1" max="6" name="float_chat_order" value="<?= e((string)($config['float_chat_order']??2)) ?>"></div>
     <div><label>Orden Messenger</label><input type="number" min="1" max="6" name="float_messenger_order" value="<?= e((string)($config['float_messenger_order']??3)) ?>"></div>
