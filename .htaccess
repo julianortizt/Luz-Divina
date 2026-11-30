@@ -1,4 +1,4 @@
-﻿# InfinityFree-compatible configuration.
+# InfinityFree-compatible configuration.
 # Las reglas [F,L] y Options/Header/FilesMatch causan HTTP 500 en este hosting.
 RewriteEngine On
 
