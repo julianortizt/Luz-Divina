@@ -51,6 +51,9 @@ if($_SERVER['REQUEST_METHOD']==='POST' && csrf_check($_POST['csrf'] ?? '')){
   $config['cookie_notice_enabled'] = isset($_POST['cookie_notice_enabled']);
   $config['ga4_id'] = trim($_POST['ga4_id'] ?? ($config['ga4_id'] ?? ''));
   $config['meta_pixel_id'] = trim($_POST['meta_pixel_id'] ?? ($config['meta_pixel_id'] ?? ''));
+  $config['hide_prices'] = isset($_POST['hide_prices']);
+  $config['price_hidden_text'] = trim((string)($_POST['price_hidden_text'] ?? ''));
+  if($config['price_hidden_text'] === '') $config['price_hidden_text'] = 'Consultar precio';
 
   $config['layout_builder'] = isset($_POST['layout_builder']);
   $config['layout_buttons_align'] = in_array($_POST['layout_buttons_align'] ?? '', ['left','center','right'], true) ? $_POST['layout_buttons_align'] : 'left';
@@ -116,6 +119,10 @@ admin_header('Ajustes','settings');
     <div><label>Pila WhatsApp (1 = más cerca de la esquina)</label><input type="number" min="1" max="6" name="float_whatsapp_order" value="<?= e((string)($config['float_whatsapp_order']??1)) ?>"></div>
     <div><label>Pila Chat IA (1 = más cerca de la esquina)</label><input type="number" min="1" max="6" name="float_chat_order" value="<?= e((string)($config['float_chat_order']??2)) ?>"></div>
     <div><label>Pila Messenger (1 = más cerca de la esquina)</label><input type="number" min="1" max="6" name="float_messenger_order" value="<?= e((string)($config['float_messenger_order']??3)) ?>"></div>
+
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Tienda y precios</h3><p class="muted">Puedes ocultar los precios del catálogo y del carrito; en su lugar se mostrará el texto que escribas abajo.</p></div>
+    <div style="display:flex;align-items:end"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="hide_prices" <?= !empty($config['hide_prices'])?'checked':'' ?> style="width:auto"> Ocultar precios en el sitio</label></div>
+    <div><label>Texto cuando el precio está oculto</label><input name="price_hidden_text" value="<?= e($config['price_hidden_text'] ?? 'Consultar precio') ?>" placeholder="Consultar precio"></div>
 
     <div><label>WhatsApp (solo dígitos, con país)</label><input name="whatsapp_number" value="<?= e($config['whatsapp_number']) ?>"></div>
     <div class="full"><label>Idiomas habilitados (Español siempre activo)</label>

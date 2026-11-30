@@ -89,3 +89,24 @@ function module_enabled(string $key): bool {
     $mods = $config['modules'] ?? [];
     return !array_key_exists($key, $mods) ? true : (bool)$mods[$key];
 }
+
+function prices_hidden(): bool {
+    global $config;
+    return !empty($config['hide_prices']);
+}
+
+function hidden_price_text(): string {
+    global $config;
+    $text = trim((string)($config['price_hidden_text'] ?? ''));
+    return $text !== '' ? $text : 'Consultar precio';
+}
+
+function price_html(float $amount): string {
+    global $config;
+    if (prices_hidden()) {
+        return '<div class="price">' . e(hidden_price_text()) . '</div>';
+    }
+    $symbol = trim((string)($config['currency_symbol'] ?? ''));
+    if ($symbol === '') $symbol = '€';
+    return '<div class="price">' . number_format($amount, 2) . ' ' . e($symbol) . '</div>';
+}

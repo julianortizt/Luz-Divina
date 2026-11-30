@@ -16,6 +16,7 @@ function removeFromCart(type,id){ saveCart(getCart().filter(i => !(i.type===type
 function setQty(type,id,qty){ const cart=getCart(); const it=cart.find(i=>i.type===type&&String(i.id)===String(id)); if(it){it.qty=Math.max(1,Number(qty)||1); saveCart(cart); renderCart();} }
 function cartTotal(){ return getCart().reduce((a,i)=>a + (Number(i.price)||0)*(Number(i.qty)||0), 0); }
 function fmt(n){ return new Intl.NumberFormat(window.APP_LANG||'es', {style:'currency',currency:'EUR'}).format(Number(n)||0); }
+function moneyOrLabel(n){ return window.APP_HIDE_PRICES ? (window.APP_PRICE_LABEL || 'Consultar precio') : fmt(n); }
 
 function toast(msg){ let t=document.querySelector('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
 
@@ -28,17 +29,17 @@ $$('[data-add-cart]').forEach(btn => btn.addEventListener('click', () => {
 function renderCart(){
   const wrap = $('#cartItems'); if(!wrap) return;
   const cart = getCart();
-  if(!cart.length){ wrap.innerHTML = `<p class="muted">${window.APP_I18N?.['cart.empty']||'Tu carrito está vacío.'}</p>`; $('#cartTotal').textContent=fmt(0); const inp=$('#orderItemsInput'); if(inp) inp.value='[]'; return; }
+  if(!cart.length){ wrap.innerHTML = `<p class="muted">${window.APP_I18N?.['cart.empty']||'Tu carrito está vacío.'}</p>`; const totalEl=$('#cartTotal'); if(totalEl) totalEl.textContent=fmt(0); const inp=$('#orderItemsInput'); if(inp) inp.value='[]'; return; }
   wrap.innerHTML = cart.map(i => `
     <div class="cart-row">
       <img src="${i.image||'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=300&q=80'}" alt="">
-      <div><h3>${escapeHtml(i.name)}</h3><p>${i.type}</p><p class="price">${fmt(i.price)}</p></div>
+      <div><h3>${escapeHtml(i.name)}</h3><p>${i.type}</p><p class="price">${moneyOrLabel(i.price)}</p></div>
       <div style="text-align:right">
         <input class="qty" type="number" min="1" value="${i.qty}" data-qty="${i.type}:${i.id}">
         <div><button class="btn btn-ghost" style="padding:.45rem .7rem;margin-top:.5rem" data-remove="${i.type}:${i.id}">${window.APP_I18N?.['cart.remove']||'Quitar'}</button></div>
       </div>
     </div>`).join('');
-  $('#cartTotal').textContent = fmt(cartTotal());
+  const totalEl = $('#cartTotal'); if(totalEl) totalEl.textContent = fmt(cartTotal());
   const inp=$('#orderItemsInput'); if(inp) inp.value=JSON.stringify(cart);
   $$('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const [t,id]=b.dataset.remove.split(':'); removeFromCart(t,id);}));
   $$('[data-qty]').forEach(inpEl=>inpEl.addEventListener('change',()=>{const [t,id]=inpEl.dataset.qty.split(':'); setQty(t,id,inpEl.value);}));

@@ -20,7 +20,7 @@ require_once __DIR__ . '/includes/header.php'; ?>
       <p class="lead" style="max-width:none"><?= e($desc) ?></p>
       <p class="muted"><?= e(c('services_page_intro')) ?></p>
       <div class="meta">◷ <?= (int)$service['duration_min'] ?> min · Amor · Prosperidad · Propósito</div>
-      <div class="price"><?= number_format((float)$service['price'],2) ?></div>
+      <?= price_html((float)$service['price']) ?>
       <div class="product-actions">
         <a class="btn btn-primary" href="/booking.php?service=<?= (int)$service['id'] ?>&lang=<?= e($lang) ?>"><?= e(t('btn.book')) ?></a>
         <button class="btn btn-ghost" data-add-cart data-type="service" data-id="<?= (int)$service['id'] ?>" data-name="<?= e($name) ?>" data-price="<?= e($service['price']) ?>" data-image="<?= e($gallery[0]) ?>"><?= e(t('btn.add_cart')) ?></button>

@@ -31,7 +31,7 @@ require_once __DIR__ . '/includes/header.php'; ?>
         <h3><?= e($name) ?></h3>
         <p><?= e($desc) ?></p>
         <div class="meta"><?= e(c('shop_stock_label')) ?> <?= (int)$p['stock'] ?></div>
-        <div class="price"><?= number_format((float)$p['price'],2) ?> €</div>
+        <?= price_html((float)$p['price']) ?>
         <button class="btn btn-primary" data-add-cart data-type="product" data-id="<?= (int)$p['id'] ?>" data-name="<?= e($name) ?>" data-price="<?= e($p['price']) ?>" data-image="<?= e($p['image']) ?>"><?= e(t('btn.add_cart')) ?></button>
       </div>
     </article>

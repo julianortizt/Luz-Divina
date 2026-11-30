@@ -52,6 +52,8 @@ return [
 
   'site_logo' => '',
   'currency_symbol' => '€',
+  'hide_prices' => false,
+  'price_hidden_text' => 'Consultar precio',
 
   'cookie_notice_enabled' => true,
   'ga4_id' => '',

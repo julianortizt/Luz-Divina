@@ -63,6 +63,16 @@ Sitio web espiritual para lectura de baraja española, con tienda/ecommerce bás
   - `whatsapp_number`: solo dígitos con código país (España: `34...`)
   - `whatsapp_message`: mensaje inicial
 
+## Configurar precios
+- En Admin > Ajustes > **Tienda y precios** puedes marcar **Ocultar precios en el sitio**.
+- Cuando está activo, en portada, servicios, tienda y carrito se muestra el texto configurado (por defecto `Consultar precio`) en lugar del importe.
+- Los pedidos siguen guardando el precio real en la base de datos para gestionarlo desde Admin > Pedidos.
+
+## Configurar botones flotantes
+- En Admin > Ajustes > **Botones flotantes** elige la esquina de WhatsApp, Messenger y Chat IA por separado.
+- Los botones que comparten esquina se apilan automáticamente sin superponerse; el campo **Pila** define el orden (1 = más cerca de la esquina).
+- El botón de Messenger solo aparece si **Activar chat Messenger** está marcado y hay un usuario/enlace de Messenger o una URL de Facebook configurada.
+
 ## Configurar Asistente IA
 - En Admin > Ajustes, agrega tu `groq_api_key` de Groq.
 - El endpoint `api/chat.php` usa `https://api.groq.com/openai/v1/chat/completions`.

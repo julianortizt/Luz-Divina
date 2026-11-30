@@ -125,7 +125,7 @@ $fStyle = function(string $button) use ($floatSide,$floatVertical,$slots){
 </a>
 <?php endif; ?>
 
-<script>window.APP_LANG="<?= e($lang) ?>";window.APP_I18N=<?php echo json_encode(load_lang($lang), JSON_UNESCAPED_UNICODE); ?>;</script>
+<script>window.APP_LANG="<?= e($lang) ?>";window.APP_HIDE_PRICES=<?= prices_hidden() ? 'true' : 'false' ?>;window.APP_PRICE_LABEL=<?= json_encode(hidden_price_text(), JSON_UNESCAPED_UNICODE) ?>;window.APP_I18N=<?php echo json_encode(load_lang($lang), JSON_UNESCAPED_UNICODE); ?>;</script>
 <script>
 window.__loadAnalytics=function(){
   if(window.__analyticsLoaded) return; window.__analyticsLoaded=true;

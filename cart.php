@@ -44,7 +44,7 @@ require_once __DIR__ . '/includes/header.php'; ?>
   <div class="form-wrap reveal">
     <h2 style="font-size:1.7rem"><?= e(t('cart.title')) ?></h2>
     <div id="cartItems"></div>
-    <div class="totals"><div><?= e(t('cart.total')) ?></div><span id="cartTotal">€0.00</span></div>
+    <?php if(!prices_hidden()): ?><div class="totals"><div><?= e(t('cart.total')) ?></div><span id="cartTotal">€0.00</span></div><?php endif; ?>
   </div>
   <div class="form-wrap reveal">
     <h2 style="font-size:1.7rem"><?= e(t('checkout.title')) ?></h2>

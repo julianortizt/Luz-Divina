@@ -67,6 +67,8 @@ $config['meta_pixel_id'] = env_first(['META_PIXEL_ID'], $config['meta_pixel_id']
 $config['site_logo'] = env_first(['SITE_LOGO'], $config['site_logo']);
 
 $config['cookie_notice_enabled'] = env_bool('COOKIE_NOTICE_ENABLED', (bool)$config['cookie_notice_enabled']);
+$config['hide_prices'] = env_bool('HIDE_PRICES', (bool)($config['hide_prices'] ?? false));
+$config['price_hidden_text'] = env_first(['PRICE_HIDDEN_TEXT'], $config['price_hidden_text'] ?? 'Consultar precio');
 $config['layout_builder'] = env_bool('LAYOUT_BUILDER', (bool)$config['layout_builder']);
 $config['text_bold'] = env_bool('TEXT_BOLD', (bool)$config['text_bold']);
 $config['messenger_enabled'] = env_bool('MESSENGER_ENABLED', (bool)$config['messenger_enabled']);

@@ -76,7 +76,7 @@ if(module_enabled('home_testimonials')){
           <h3><?= e($name) ?></h3>
           <p><?= e($desc) ?></p>
           <div class="meta">◷ <?= (int)$s['duration_min'] ?> min · Amor · Prosperidad · Propósito</div>
-          <div class="price"><?= number_format((float)$s['price'],2) ?> €</div>
+          <div class="price"><?= price_html((float)$s['price']) ?></div>
           <div class="product-actions">
             <?php if(module_enabled('booking_whatsapp')||module_enabled('booking_form')): ?><a class="btn btn-primary" href="/booking.php?service=<?= (int)$s['id'] ?>&lang=<?= e($lang) ?>"><?= e(t('btn.book')) ?></a><?php endif; ?>
             <a class="btn btn-ghost" href="/services.php?lang=<?= e($lang) ?>"><?= e(t('btn.details')) ?></a>
@@ -123,7 +123,7 @@ if(module_enabled('home_testimonials')){
           <div class="meta"><?= e($p['cat_name'] ?: 'Producto') ?></div>
           <h3><?= e($name) ?></h3>
           <p><?= e(mb_strimwidth($desc,0,110,'…')) ?></p>
-          <div class="price"><?= number_format((float)$p['price'],2) ?> €</div>
+          <?= price_html((float)$p['price']) ?>
           <div class="product-actions">
             <button class="btn btn-primary" data-add-cart data-type="product" data-id="<?= (int)$p['id'] ?>" data-name="<?= e($name) ?>" data-price="<?= e($p['price']) ?>" data-image="<?= e($p['image']) ?>"><?= e(t('btn.add_cart')) ?></button>
             <a class="btn btn-ghost" href="/shop.php?lang=<?= e($lang) ?>"><?= e(t('btn.details')) ?></a>
