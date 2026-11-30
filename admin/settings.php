@@ -87,7 +87,7 @@ admin_header('Ajustes','settings');
     <div><label>Alineación de botones</label><select name="layout_buttons_align"><?php foreach(['left'=>'Izquierda','center'=>'Centro','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_buttons_align']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Imagen Hero</label><select name="layout_hero_image"><?php foreach(['right'=>'Derecha','left'=>'Izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_hero_image']??'right')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
     <div><label>Imagen sección Nosotros</label><select name="layout_about_image"><?php foreach(['left'=>'Izquierda','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_about_image']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
-    <div><label>Im?genes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galería)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Imágenes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galería)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
 
     <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Define lado y orden vertical (1 = más abajo).</p></div>
     <div><label>Lado de botones flotantes</label><select name="float_side"><?php foreach(['right'=>'Derecha','left'=>'Izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['float_side']??'right')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
@@ -128,7 +128,7 @@ admin_header('Ajustes','settings');
     <div><label>TikTok URL</label><input name="social_tiktok" value="<?= e($config['social_tiktok'] ?? '') ?>"></div>
     <div><label>X/Twitter URL</label><input name="social_x" value="<?= e($config['social_x'] ?? '') ?>"></div>
 
-    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Módulos visibles en frontend</h3><p class="muted" style="margin-bottom:.5rem">Marca los m?dulos/secciones que quieres mostrar.</p></div>
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Módulos visibles en frontend</h3><p class="muted" style="margin-bottom:.5rem">Marca los módulos/secciones que quieres mostrar.</p></div>
     <?php foreach($moduleDefs as $k=>$label): $checked = !isset($config['modules'][$k]) || !empty($config['modules'][$k]); ?>
       <div class="full" style="padding:.35rem 0"><label style="display:flex;gap:.6rem;align-items:center;font-weight:600"><input type="checkbox" name="modules[<?= e($k) ?>]" <?= $checked?'checked':'' ?> style="width:auto"> <?= e($label) ?></label></div>
     <?php endforeach; ?>
