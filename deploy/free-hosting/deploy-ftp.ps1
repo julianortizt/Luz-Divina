@@ -88,6 +88,9 @@ try {
   foreach ($file in $files) {
     $i++
     $relative = $file.FullName.Substring($stage.Length + 1).Replace('\', '/')
+    # config.php se genera con los datos reales al ejecutar install.php.
+    # Subir la plantilla sanitizada lo sobrescribe y rompe el sitio.
+    if ($relative -eq 'config.php') { continue }
     $remote = Encode-RemotePath $relative
     $url = "${scheme}://$authority$ftpDir/$remote"
     $curlArgs = @('--silent', '--show-error', '--fail', '--ftp-create-dirs')

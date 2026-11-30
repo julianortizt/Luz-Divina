@@ -1,9 +1,6 @@
-﻿# InfinityFree-compatible hardening.
-# Evita directivas como Options/Header/FilesMatch que pueden causar 500 en hosting compartido.
+﻿# InfinityFree-compatible configuration.
+# Las reglas [F,L] y Options/Header/FilesMatch causan HTTP 500 en este hosting.
 RewriteEngine On
-RewriteRule ^config\.php$ - [F,L]
-RewriteRule ^database\.sql$ - [F,L]
-RewriteRule ^database-import\.sql$ - [F,L]
 
 # Friendly routing for dynamic SEO files
 RewriteCond %{REQUEST_FILENAME} !-f
