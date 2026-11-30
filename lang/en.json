@@ -1,0 +1,16 @@
+﻿{
+  "nav.home":"Home","nav.services":"Services","nav.shop":"Shop","nav.booking":"Book","nav.about":"About","nav.contact":"Contact","nav.cart":"Cart","nav.admin":"Admin",
+  "hero.badge":"Spanish card spiritual reading","hero.title":"Light, clarity, and divine guidance for your path","hero.subtitle":"A sacred space to hear the message God has for you through the Spanish deck, with love, prosperity, and purpose.","hero.cta1":"Book a reading","hero.cta2":"Explore shop",
+  "slogan":"I open my heart to all forms of light, love, prosperity, and joy that God wishes to manifest in me and through me. I am a channel of divine grace living in perfect harmony with God's will. I manifest only what is good, blessed, and abundant here and now. Thank you, thank you, thank you, because I know it is already done at the speed of my thought.",
+  "section.services":"Spiritual services","section.shop":"Sacred products","section.about":"A sanctuary of light","section.testimonials":"Testimonials","section.booking":"Book your consultation","section.contact":"Contact","section.faq":"Frequently asked questions",
+  "services.lead":"Readings and spiritual guidance with sensitivity, respect, and divine connection.","shop.lead":"Carefully selected tools to support your spiritual practice.","about.lead":"Luz Divina Spiritual Consultations was created to offer loving guidance, clarity, and connection to divine grace.",
+  "about.body":"Every reading is a space of respect, confidentiality, and presence. We work from faith, intuition, and the symbolic wisdom of the Spanish deck to help you see the paths of love, healing, prosperity, and purpose more clearly.",
+  "btn.book":"Book now","btn.add_cart":"Add to cart","btn.details":"View details","btn.send":"Send message","btn.checkout":"Checkout","btn.whatsapp":"WhatsApp",
+  "booking.name":"Full name","booking.email":"Email","booking.phone":"Phone","booking.service":"Service","booking.date":"Preferred date","booking.message":"Message","booking.success":"Your request has been received. We will contact you soon.",
+  "contact.success":"Thank you for your message. We will reply as soon as possible.",
+  "cart.title":"Your cart","cart.empty":"Your cart is empty.","cart.total":"Total","cart.qty":"Quantity","cart.remove":"Remove",
+  "checkout.title":"Checkout","checkout.success":"Order received successfully. We will contact you to confirm payment and delivery.",
+  "footer.rights":"All rights reserved.","footer.spiritual":"Spiritual guidance with love, faith, and light.",
+  "chat.title":"Spiritual Assistant","chat.placeholder":"Type your message...","chat.welcome":"Hello, I am your Luz Divina spiritual assistant. How can I support you today?","chat.send":"Send",
+  "faq.q1":"How does a Spanish card reading work?","faq.a1":"A reading is a spiritual guidance space where symbols and messages are interpreted to bring clarity to your current situation.","faq.q2":"Are consultations confidential?","faq.a2":"Yes. Every consultation is handled with absolute respect, privacy, and sensitivity.","faq.q3":"Can I buy products from any country?","faq.a3":"Yes, you can place orders and we will contact you to coordinate shipping and payment for your location."
+}

@@ -1,0 +1,16 @@
+﻿{
+  "nav.home":"Home","nav.services":"Servizi","nav.shop":"Negozio","nav.booking":"Prenota","nav.about":"Chi siamo","nav.contact":"Contatto","nav.cart":"Carrello","nav.admin":"Admin",
+  "hero.badge":"Lettura spirituale con carte spagnole","hero.title":"Luce, chiarezza e guida divina per il tuo cammino","hero.subtitle":"Uno spazio sacro per ascoltare il messaggio che Dio ha per te attraverso le carte spagnole, con amore, prosperità e scopo.","hero.cta1":"Prenota una lettura","hero.cta2":"Esplora il negozio",
+  "slogan":"Apro il mio cuore a tutte le forme di luce, amore, prosperità e gioia che Dio desidera manifestare in me e attraverso di me. Io sono un canale della grazia divina che vive in perfetta armonia con la volontà di Dio. Manifesto solo ciò che è buono, benedetto e abbondante qui e ora. Grazie, grazie, grazie, perché so che è già compiuto alla velocità del mio pensiero.",
+  "section.services":"Servizi spirituali","section.shop":"Prodotti sacri","section.about":"Un santuario di luce","section.testimonials":"Testimonianze","section.booking":"Prenota la tua consulenza","section.contact":"Contatto","section.faq":"Domande frequenti",
+  "services.lead":"Letture e guida spirituale con sensibilità, rispetto e connessione divina.","shop.lead":"Strumenti selezionati per accompagnare la tua pratica spirituale.","about.lead":"Luz Divina Consultazioni Spirituali nasce per offrire guida amorevole, chiarezza e connessione con la grazia divina.",
+  "about.body":"Ogni lettura è uno spazio di rispetto, riservatezza e presenza. Lavoriamo con fede, intuizione e la saggezza simbolica delle carte spagnole per aiutarti a vedere con maggiore chiarezza i sentieri di amore, guarigione, prosperità e scopo.",
+  "btn.book":"Prenota","btn.add_cart":"Aggiungi al carrello","btn.details":"Vedi dettagli","btn.send":"Invia messaggio","btn.checkout":"Completa ordine","btn.whatsapp":"WhatsApp",
+  "booking.name":"Nome completo","booking.email":"Email","booking.phone":"Telefono","booking.service":"Servizio","booking.date":"Data preferita","booking.message":"Messaggio","booking.success":"La tua richiesta è stata ricevuta. Ti contatteremo presto.",
+  "contact.success":"Grazie per il tuo messaggio. Risponderemo il prima possibile.",
+  "cart.title":"Il tuo carrello","cart.empty":"Il tuo carrello è vuoto.","cart.total":"Totale","cart.qty":"Quantità","cart.remove":"Rimuovi",
+  "checkout.title":"Completa ordine","checkout.success":"Ordine ricevuto con successo. Ti contatteremo per confermare pagamento e consegna.",
+  "footer.rights":"Tutti i diritti riservati.","footer.spiritual":"Guida spirituale con amore, fede e luce.",
+  "chat.title":"Assistente Spirituale","chat.placeholder":"Scrivi il tuo messaggio...","chat.welcome":"Ciao, sono il tuo assistente spirituale di Luz Divina. Come posso accompagnarti oggi?","chat.send":"Invia",
+  "faq.q1":"Come funziona una lettura con carte spagnole?","faq.a1":"La lettura è uno spazio di guida spirituale in cui simboli e messaggi vengono interpretati per portare chiarezza alla tua situazione attuale.","faq.q2":"Le consulenze sono riservate?","faq.a2":"Sì. Ogni consulenza è gestita con assoluto rispetto, privacy e sensibilità.","faq.q3":"Posso acquistare prodotti da qualsiasi paese?","faq.a3":"Sì, puoi effettuare ordini e ti contatteremo per coordinare spedizione e pagamento in base alla tua posizione."
+}

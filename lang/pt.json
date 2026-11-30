@@ -1,0 +1,16 @@
+﻿{
+  "nav.home":"Início","nav.services":"Serviços","nav.shop":"Loja","nav.booking":"Reservar","nav.about":"Sobre","nav.contact":"Contato","nav.cart":"Carrinho","nav.admin":"Admin",
+  "hero.badge":"Leitura espiritual com baralho espanhol","hero.title":"Luz, clareza e orientação divina para o seu caminho","hero.subtitle":"Um espaço sagrado para ouvir a mensagem que Deus tem para você através do baralho espanhol, com amor, prosperidade e propósito.","hero.cta1":"Reservar leitura","hero.cta2":"Explorar loja",
+  "slogan":"Abro meu coração a todas as formas de luz, amor, prosperidade e alegria que Deus deseja manifestar em mim e através de mim. Eu sou um canal da graça divina vivendo em perfeita sintonia com a vontade de Deus. Manifesto apenas o que é bom, abençoado e abundante aqui e agora. Obrigada, obrigada, obrigada, porque sei que já está feito na velocidade do meu pensamento.",
+  "section.services":"Serviços espirituais","section.shop":"Produtos sagrados","section.about":"Um santuário de luz","section.testimonials":"Depoimentos","section.booking":"Reserve sua consulta","section.contact":"Contato","section.faq":"Perguntas frequentes",
+  "services.lead":"Leituras e orientação espiritual com sensibilidade, respeito e conexão divina.","shop.lead":"Ferramentas selecionadas para acompanhar sua prática espiritual.","about.lead":"Luz Divina Consultas Espirituais nasceu para oferecer orientação amorosa, clareza e conexão com a graça divina.",
+  "about.body":"Cada leitura é um espaço de respeito, confidencialidade e presença. Trabalhamos com fé, intuição e a sabedoria simbólica do baralho espanhol para ajudá-lo a ver com mais clareza os caminhos de amor, cura, prosperidade e propósito.",
+  "btn.book":"Reservar","btn.add_cart":"Adicionar ao carrinho","btn.details":"Ver detalhes","btn.send":"Enviar mensagem","btn.checkout":"Finalizar pedido","btn.whatsapp":"WhatsApp",
+  "booking.name":"Nome completo","booking.email":"E-mail","booking.phone":"Telefone","booking.service":"Serviço","booking.date":"Data preferida","booking.message":"Mensagem","booking.success":"Sua solicitação foi recebida. Entraremos em contato em breve.",
+  "contact.success":"Obrigado pela sua mensagem. Responderemos o mais rápido possível.",
+  "cart.title":"Seu carrinho","cart.empty":"Seu carrinho está vazio.","cart.total":"Total","cart.qty":"Quantidade","cart.remove":"Remover",
+  "checkout.title":"Finalizar pedido","checkout.success":"Pedido recebido com sucesso. Entraremos em contato para confirmar pagamento e entrega.",
+  "footer.rights":"Todos os direitos reservados.","footer.spiritual":"Orientação espiritual com amor, fé e luz.",
+  "chat.title":"Assistente Espiritual","chat.placeholder":"Escreva sua mensagem...","chat.welcome":"Olá, sou seu assistente espiritual da Luz Divina. Como posso te acompanhar hoje?","chat.send":"Enviar",
+  "faq.q1":"Como funciona uma leitura de baralho espanhol?","faq.a1":"A leitura é um espaço de orientação espiritual onde símbolos e mensagens são interpretados para trazer clareza à sua situação atual.","faq.q2":"As consultas são confidenciais?","faq.a2":"Sim. Cada consulta é tratada com absoluto respeito, privacidade e sensibilidade.","faq.q3":"Posso comprar produtos de qualquer país?","faq.a3":"Sim, você pode fazer pedidos e entraremos em contato para coordenar envio e pagamento conforme sua localização."
+}

@@ -1,0 +1,19 @@
+# Configuración real y credenciales (usar config.example.php como plantilla)
+/config.php
+/install.php
+
+# Archivos de depuración / temporales
+/_chk2.php
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Datos y subidas locales (no versionar)
+/data/
+/uploads/
+/assets/img/uploads/
+
+# Entornos
+.env
+.env.*

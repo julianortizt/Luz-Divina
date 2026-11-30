@@ -1,0 +1,139 @@
+<?php
+require_once __DIR__ . '/_layout.php';
+$configFile = __DIR__ . '/../config.php';
+$config = require $configFile;
+$msg=''; $err='';
+$moduleDefs = [
+  'services'=>'M?dulo Servicios','shop'=>'M?dulo Tienda','booking_whatsapp'=>'Reservas por WhatsApp','booking_form'=>'Formulario de reservas','about'=>'M?dulo Nosotros','contact'=>'M?dulo Contacto','chat'=>'Asistente IA',
+  'home_services'=>'Inicio: secci?n Servicios','home_shop'=>'Inicio: secci?n Tienda','home_about'=>'Inicio: secci?n Nosotros','home_testimonials'=>'Inicio: secci?n Testimonios','home_faq'=>'Inicio: secci?n FAQ','home_contact'=>'Inicio: bloque Contacto'
+];
+$allLangs = $config['supported_langs'] ?? ['es','en','pt','fr','it'];
+$allowedFonts = ['Manrope','Lora','Merriweather','Poppins','Montserrat','Cinzel','Playfair Display'];
+if($_SERVER['REQUEST_METHOD']==='POST' && csrf_check($_POST['csrf'] ?? '')){
+  $config['app_name'] = trim($_POST['app_name'] ?? $config['app_name']);
+  $config['whatsapp_number'] = preg_replace('/\D+/','', (string)($_POST['whatsapp_number'] ?? $config['whatsapp_number']));
+  $config['whatsapp_message'] = trim($_POST['whatsapp_message'] ?? $config['whatsapp_message']);
+  $config['groq_api_key'] = trim($_POST['groq_api_key'] ?? ($config['groq_api_key'] ?? ''));
+  $config['groq_model'] = trim($_POST['groq_model'] ?? ($config['groq_model'] ?? 'llama-3.3-70b-versatile'));
+
+  $enabledLangs = $_POST['enabled_langs'] ?? ['es'];
+  $enabledLangs = array_values(array_intersect($allLangs, is_array($enabledLangs) ? $enabledLangs : ['es']));
+  if(!in_array('es',$enabledLangs,true)) $enabledLangs[]='es';
+  $config['enabled_langs'] = $enabledLangs;
+  $config['default_lang'] = 'es';
+
+  $config['theme_mode'] = in_array($_POST['theme_mode'] ?? 'celestial', ['celestial','image'], true) ? $_POST['theme_mode'] : 'celestial';
+  $hex = fn($v,$d)=>preg_match('/^#[0-9a-fA-F]{6}$/', $v ?? '') ? $v : $d;
+  $config['theme_bar'] = $hex($_POST['theme_bar'] ?? '', $config['theme_bar'] ?? '#2a1b45');
+  $config['theme_grad_from'] = $hex($_POST['theme_grad_from'] ?? '', $config['theme_grad_from'] ?? '#8fd3ff');
+  $config['theme_grad_to'] = $hex($_POST['theme_grad_to'] ?? '', $config['theme_grad_to'] ?? '#2b184a');
+
+  $config['font_body'] = in_array($_POST['font_body'] ?? '', $allowedFonts, true) ? $_POST['font_body'] : 'Manrope';
+  $config['font_heading'] = in_array($_POST['font_heading'] ?? '', $allowedFonts, true) ? $_POST['font_heading'] : 'Cinzel';
+  $config['text_align'] = in_array($_POST['text_align'] ?? '', ['left','center','justify'], true) ? $_POST['text_align'] : 'left';
+  $config['text_bold'] = isset($_POST['text_bold']);
+
+  $config['messenger_enabled'] = isset($_POST['messenger_enabled']);
+  $config['messenger_page'] = trim($_POST['messenger_page'] ?? '');
+  foreach(['social_facebook','social_instagram','social_youtube','social_tiktok','social_x'] as $k){ $config[$k]=trim($_POST[$k] ?? ''); }
+
+  $config['site_logo'] = trim($_POST['site_logo'] ?? ($config['site_logo'] ?? ''));
+  if (!empty($_FILES['site_logo_file']['name']) && is_uploaded_file($_FILES['site_logo_file']['tmp_name'])) {
+    $ext = strtolower(pathinfo($_FILES['site_logo_file']['name'], PATHINFO_EXTENSION));
+    if (in_array($ext,['png','jpg','jpeg','webp','svg'],true)) {
+      $dir = __DIR__ . '/../assets/img/uploads';
+      if(!is_dir($dir)) mkdir($dir,0775,true);
+      $fn = 'logo_'.time().'.'.$ext;
+      if(move_uploaded_file($_FILES['site_logo_file']['tmp_name'], $dir.'/'.$fn)) $config['site_logo'] = '/assets/img/uploads/'.$fn;
+    }
+  }
+
+  $config['cookie_notice_enabled'] = isset($_POST['cookie_notice_enabled']);
+  $config['ga4_id'] = trim($_POST['ga4_id'] ?? ($config['ga4_id'] ?? ''));
+  $config['meta_pixel_id'] = trim($_POST['meta_pixel_id'] ?? ($config['meta_pixel_id'] ?? ''));
+
+  $config['layout_builder'] = isset($_POST['layout_builder']);
+  $config['layout_buttons_align'] = in_array($_POST['layout_buttons_align'] ?? '', ['left','center','right'], true) ? $_POST['layout_buttons_align'] : 'left';
+  $config['layout_hero_image'] = in_array($_POST['layout_hero_image'] ?? '', ['left','right'], true) ? $_POST['layout_hero_image'] : 'right';
+  $config['layout_about_image'] = in_array($_POST['layout_about_image'] ?? '', ['left','right'], true) ? $_POST['layout_about_image'] : 'left';
+  $config['layout_service_images'] = in_array($_POST['layout_service_images'] ?? '', ['top','left'], true) ? $_POST['layout_service_images'] : 'top';
+
+  $config['float_side'] = in_array($_POST['float_side'] ?? '', ['left','right'], true) ? $_POST['float_side'] : 'right';
+  foreach(['float_whatsapp_order','float_messenger_order','float_chat_order'] as $k){ $v=(int)($_POST[$k] ?? 1); $config[$k]=max(1,min(6,$v)); }
+
+  $config['modules'] = $config['modules'] ?? [];
+  foreach($moduleDefs as $k=>$_){ $config['modules'][$k] = isset($_POST['modules'][$k]); }
+
+  $export = "<?php\ndeclare(strict_types=1);\nreturn " . var_export($config, true) . ";\n";
+  if(file_put_contents($configFile, $export)!==false) $msg='Ajustes guardados correctamente.'; else $err='No se pudo escribir config.php. Revisa permisos.';
+  $config = require $configFile;
+}
+admin_header('Ajustes','settings');
+?>
+<h1 style="font-family:Cinzel,serif;margin-top:0">Ajustes</h1>
+<?php if($msg): ?><div class="notice ok"><?= e($msg) ?></div><?php endif; ?>
+<?php if($err): ?><div class="notice err"><?= e($err) ?></div><?php endif; ?>
+<div class="card form-wrap">
+  <form method="post" class="form-grid" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+    <div class="full"><label>Nombre del sitio</label><input name="app_name" value="<?= e($config['app_name']) ?>"></div>
+    <div class="full"><label>Logo del sitio (URL o subir archivo)</label><input name="site_logo" value="<?= e($config['site_logo'] ?? '') ?>" placeholder="/assets/img/logo.png o https://..."><input type="file" name="site_logo_file" accept=".png,.jpg,.jpeg,.webp,.svg" style="margin-top:.5rem"><?php if(!empty($config['site_logo'])): ?><div style="margin-top:.5rem"><img src="<?= e($config['site_logo']) ?>" alt="Logo" style="max-height:56px;border-radius:8px;border:1px solid rgba(255,255,255,.15);padding:.25rem;background:rgba(255,255,255,.03)"></div><?php endif; ?></div>
+    <div class="full"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="cookie_notice_enabled" <?= !empty($config['cookie_notice_enabled'])?'checked':'' ?> style="width:auto"> Mostrar aviso de cookies/privacidad (recomendado Espa?a/UE)</label></div>
+    <div><label>Google Analytics 4 ID</label><input name="ga4_id" value="<?= e($config['ga4_id'] ?? '') ?>" placeholder="G-XXXXXXXXXX"></div>
+    <div><label>Meta Pixel ID</label><input name="meta_pixel_id" value="<?= e($config['meta_pixel_id'] ?? '') ?>" placeholder="1234567890"></div>
+
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Constructor visual (layout)</h3><p class="muted">Juega con la ubicaci?n de botones e im?genes.</p></div>
+    <div class="full"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="layout_builder" <?= !empty($config['layout_builder'])?'checked':'' ?> style="width:auto"> Activar constructor visual</label></div>
+    <div><label>Alineaci?n de botones</label><select name="layout_buttons_align"><?php foreach(['left'=>'Izquierda','center'=>'Centro','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_buttons_align']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Imagen Hero</label><select name="layout_hero_image"><?php foreach(['right'=>'Derecha','left'=>'Izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_hero_image']??'right')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Imagen secci?n Nosotros</label><select name="layout_about_image"><?php foreach(['left'=>'Izquierda','right'=>'Derecha'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_about_image']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Im?genes de servicio</label><select name="layout_service_images"><?php foreach(['top'=>'Arriba (galer?a)','left'=>'Lateral izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['layout_service_images']??'top')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Botones flotantes</h3><p class="muted">Define lado y orden vertical (1 = m?s abajo).</p></div>
+    <div><label>Lado de botones flotantes</label><select name="float_side"><?php foreach(['right'=>'Derecha','left'=>'Izquierda'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['float_side']??'right')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div><label>Orden WhatsApp</label><input type="number" min="1" max="6" name="float_whatsapp_order" value="<?= e((string)($config['float_whatsapp_order']??1)) ?>"></div>
+    <div><label>Orden Chat IA</label><input type="number" min="1" max="6" name="float_chat_order" value="<?= e((string)($config['float_chat_order']??2)) ?>"></div>
+    <div><label>Orden Messenger</label><input type="number" min="1" max="6" name="float_messenger_order" value="<?= e((string)($config['float_messenger_order']??3)) ?>"></div>
+
+    <div><label>WhatsApp (solo d?gitos, con pa?s)</label><input name="whatsapp_number" value="<?= e($config['whatsapp_number']) ?>"></div>
+    <div class="full"><label>Idiomas habilitados (Espa?ol siempre activo)</label>
+      <div style="display:flex;flex-wrap:wrap;gap:.8rem;padding:.6rem 0">
+        <?php $enabledLangs = $config['enabled_langs'] ?? ['es']; foreach($allLangs as $l): $isEs = $l==='es'; $checked = $isEs || in_array($l,$enabledLangs,true); ?>
+          <label style="display:flex;gap:.4rem;align-items:center;font-weight:600"><input type="checkbox" name="enabled_langs[]" value="<?= e($l) ?>" <?= $checked?'checked':'' ?> <?= $isEs?'disabled':'' ?> style="width:auto"> <?= strtoupper(e($l)) ?><?= $isEs?' (base)':'' ?></label>
+          <?php if($isEs): ?><input type="hidden" name="enabled_langs[]" value="es"><?php endif; ?>
+        <?php endforeach; ?>
+      </div>
+      <small class="muted">Los idiomas deshabilitados no aparecer?n en el selector del sitio.</small>
+    </div>
+    <div class="full"><label>Mensaje inicial WhatsApp</label><input name="whatsapp_message" value="<?= e($config['whatsapp_message']) ?>"></div>
+    <div class="full"><label>Groq API Key (asistente IA)</label><input name="groq_api_key" value="<?= e($config['groq_api_key'] ?? '') ?>" placeholder="gsk_..."></div>
+    <div><label>Modelo Groq</label><input name="groq_model" value="<?= e($config['groq_model'] ?? 'llama-3.3-70b-versatile') ?>" placeholder="llama-3.3-70b-versatile"></div>
+    <div class="full"><label>Fondo del sitio</label><select name="theme_mode"><option value="celestial" <?= ($config['theme_mode'] ?? 'celestial')==='celestial'?'selected':'' ?>>Degradado (colores personalizados)</option><option value="image" <?= ($config['theme_mode'] ?? '')==='image'?'selected':'' ?>>Imagen de fondo (fondo celestial)</option></select></div>
+    <div><label>Color barra/navegaci?n</label><input type="color" name="theme_bar" value="<?= e($config['theme_bar'] ?? '#2a1b45') ?>" style="height:46px;padding:.3rem"></div>
+    <div><label>Degradado desde</label><input type="color" name="theme_grad_from" value="<?= e($config['theme_grad_from'] ?? '#8fd3ff') ?>" style="height:46px;padding:.3rem"></div>
+    <div><label>Degradado hasta</label><input type="color" name="theme_grad_to" value="<?= e($config['theme_grad_to'] ?? '#2b184a') ?>" style="height:46px;padding:.3rem"></div>
+
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Tipograf?a y formato de texto</h3></div>
+    <div><label>Fuente del cuerpo</label><select name="font_body"><?php foreach($allowedFonts as $f): ?><option value="<?= e($f) ?>" <?= ($config['font_body']??'Manrope')===$f?'selected':'' ?>><?= e($f) ?></option><?php endforeach; ?></select></div>
+    <div><label>Fuente de t?tulos</label><select name="font_heading"><?php foreach($allowedFonts as $f): ?><option value="<?= e($f) ?>" <?= ($config['font_heading']??'Cinzel')===$f?'selected':'' ?>><?= e($f) ?></option><?php endforeach; ?></select></div>
+    <div><label>Alineaci?n global</label><select name="text_align"><?php foreach(['left'=>'Izquierda','center'=>'Centrado','justify'=>'Justificado'] as $k=>$v): ?><option value="<?= $k ?>" <?= ($config['text_align']??'left')===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select></div>
+    <div style="display:flex;align-items:end"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="text_bold" <?= !empty($config['text_bold'])?'checked':'' ?> style="width:auto"> Aplicar negrita global</label></div>
+
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">Messenger y redes sociales</h3></div>
+    <div style="display:flex;align-items:end"><label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" name="messenger_enabled" <?= !empty($config['messenger_enabled'])?'checked':'' ?> style="width:auto"> Activar chat Messenger</label></div>
+    <div><label>Messenger Page (usuario o ID)</label><input name="messenger_page" value="<?= e($config['messenger_page'] ?? '') ?>" placeholder="ej: luzdivina"></div>
+    <div class="full"><label>Facebook URL</label><input name="social_facebook" value="<?= e($config['social_facebook'] ?? '') ?>" placeholder="https://facebook.com/..."></div>
+    <div class="full"><label>Instagram URL</label><input name="social_instagram" value="<?= e($config['social_instagram'] ?? '') ?>" placeholder="https://instagram.com/..."></div>
+    <div class="full"><label>YouTube / Canal URL</label><input name="social_youtube" value="<?= e($config['social_youtube'] ?? '') ?>" placeholder="https://youtube.com/@..."></div>
+    <div><label>TikTok URL</label><input name="social_tiktok" value="<?= e($config['social_tiktok'] ?? '') ?>"></div>
+    <div><label>X/Twitter URL</label><input name="social_x" value="<?= e($config['social_x'] ?? '') ?>"></div>
+
+    <div class="full"><hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:.5rem 0 1rem"><h3 style="margin:0 0 .5rem">M?dulos visibles en frontend</h3><p class="muted" style="margin-bottom:.5rem">Marca los m?dulos/secciones que quieres mostrar.</p></div>
+    <?php foreach($moduleDefs as $k=>$label): $checked = !isset($config['modules'][$k]) || !empty($config['modules'][$k]); ?>
+      <div class="full" style="padding:.35rem 0"><label style="display:flex;gap:.6rem;align-items:center;font-weight:600"><input type="checkbox" name="modules[<?= e($k) ?>]" <?= $checked?'checked':'' ?> style="width:auto"> <?= e($label) ?></label></div>
+    <?php endforeach; ?>
+    <div class="full"><button class="btn btn-primary" type="submit">Guardar ajustes</button></div>
+  </form>
+  <p class="muted" style="margin-top:1rem;font-size:.9rem">En hosting compartido Hostinger, configura BD y credenciales en <code>config.php</code> o mediante el instalador. La API key se guarda en servidor.</p>
+</div>
+<?php admin_footer(); ?>

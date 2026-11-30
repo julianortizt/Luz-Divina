@@ -1,0 +1,44 @@
+﻿# Basic hardening for Apache (Hostinger shared hosting often allows .htaccess)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Block access to sensitive files
+RewriteRule ^config\.php$ - [F,L]
+RewriteRule ^database\.sql$ - [F,L]
+</IfModule>
+
+<FilesMatch "^(config\.php|database\.sql)$">
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Basic security headers (if allowed)
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+
+# Friendly routing for dynamic SEO files
+<IfModule mod_rewrite.c>
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+RewriteRule ^robots\.txt$ robots.php [L,QSA]
+</IfModule>
+
+# Cache static assets
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
