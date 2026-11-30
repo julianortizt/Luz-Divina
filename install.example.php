@@ -6,39 +6,35 @@ declare(strict_types=1);
  * y elimina install.php inmediatamente después de instalar.
  * No subas install.php con credenciales reales al repositorio.
  */
+function e(string $v): string { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
+
 $configFile = __DIR__ . '/config.php';
 $config = file_exists($configFile) ? require $configFile : [];
-$defaults = [
-  'app_name' => 'Luz Divina Consultas Espirituales',
-  'db_host' => 'localhost',
-  'db_port' => 3306,
-  'db_name' => '',
-  'db_user' => '',
-  'db_pass' => '',
-  'db_charset' => 'utf8mb4',
-  'whatsapp_number' => '34000000000',
-  'whatsapp_message' => 'Hola, deseo una consulta espiritual en Luz Divina.',
-  'admin_email' => 'admin@tu-dominio.com',
-  'admin_password' => 'CAMBIAR_PASSWORD_AQUI',
-  'groq_api_key' => '',
-  'groq_model' => 'llama-3.3-70b-versatile',
-  'default_lang' => 'es',
-  'supported_langs' => ['es', 'en', 'pt', 'fr', 'it'],
-];
+$defaults = require __DIR__ . '/config.example.php';
+$defaults['db_name'] = '';
+$defaults['db_user'] = '';
+$defaults['db_pass'] = '';
+$defaults['admin_email'] = '';
+$defaults['admin_password'] = '';
 $config = array_merge($defaults, is_array($config) ? $config : []);
 $msg = '';
 $err = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  foreach (['app_name','db_host','db_name','db_user','db_pass','whatsapp_number','whatsapp_message','admin_email','admin_password','groq_api_key','groq_model','default_lang'] as $k) {
+  foreach (['app_name','db_host','db_port','db_name','db_user','db_pass','whatsapp_number','whatsapp_message','admin_email','admin_password','groq_api_key','groq_model','default_lang'] as $k) {
     if (isset($_POST[$k])) $config[$k] = trim((string)$_POST[$k]);
   }
   $config['whatsapp_number'] = preg_replace('/\D+/', '', $config['whatsapp_number']);
+  $config['db_port'] = (int)$config['db_port'];
   try {
     $dsn = "mysql:host={$config['db_host']};port={$config['db_port']};charset={$config['db_charset']}";
     $pdo = new PDO($dsn, $config['db_user'], $config['db_pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $dbName = preg_replace('/[^a-zA-Z0-9_]/', '', $config['db_name']);
     if ($dbName === '') throw new RuntimeException('Nombre de BD inválido');
-    $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    // En hosting compartido la BD ya existe; si no hay permiso para crearla, seguimos con USE.
+    try {
+      $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    } catch (Throwable $ignored) {
+    }
     $pdo->exec("USE `$dbName`");
     $sql = file_get_contents(__DIR__ . '/database.sql');
     $sql = preg_replace('/^\xEF\xBB\xBF/', '', $sql);
@@ -72,6 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <form method="post" class="form-grid">
     <div class="full"><label>Nombre del sitio</label><input name="app_name" value="<?= htmlspecialchars($config['app_name'], ENT_QUOTES, 'UTF-8') ?>"></div>
     <div><label>DB Host</label><input name="db_host" value="<?= htmlspecialchars($config['db_host'], ENT_QUOTES, 'UTF-8') ?>" required></div>
+    <div><label>DB Puerto</label><input name="db_port" type="number" value="<?= (int)$config['db_port'] ?>" required></div>
     <div><label>DB Nombre</label><input name="db_name" value="<?= htmlspecialchars($config['db_name'], ENT_QUOTES, 'UTF-8') ?>" required></div>
     <div><label>DB Usuario</label><input name="db_user" value="<?= htmlspecialchars($config['db_user'], ENT_QUOTES, 'UTF-8') ?>" required></div>
     <div><label>DB Contraseña</label><input name="db_pass" value="<?= htmlspecialchars($config['db_pass'], ENT_QUOTES, 'UTF-8') ?>"></div>

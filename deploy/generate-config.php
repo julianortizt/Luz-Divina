@@ -46,6 +46,7 @@ $config['db_port'] = env_int(['DB_PORT', 'MYSQLPORT'], (int)$config['db_port'], 
 $config['db_name'] = env_first(['DB_NAME', 'MYSQLDATABASE'], $config['db_name']);
 $config['db_user'] = env_first(['DB_USER', 'MYSQLUSER'], $config['db_user']);
 $config['db_pass'] = env_first(['DB_PASS', 'MYSQLPASSWORD'], $config['db_pass']);
+$config['db_socket'] = env_first(['DB_SOCKET', 'CLOUD_SQL_SOCKET'], $config['db_socket'] ?? '');
 $config['db_charset'] = 'utf8mb4';
 
 $appUrl = env_first(['APP_URL', 'RAILWAY_PUBLIC_DOMAIN', 'RENDER_EXTERNAL_URL'], '');

@@ -89,15 +89,28 @@ Sitio web espiritual para lectura de baraja española, con tienda/ecommerce bás
 - Logo/nombre: `includes/header.php` y `config.php`
 - Imágenes: URLs en BD o assets locales
 
-## Despliegue Docker (Railway / Render)
+## Despliegue gratuito (InfinityFree)
+
+Si necesitas **PHP + MySQL gratis**, usa InfinityFree. Genera un ZIP limpio con:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\free-hosting\build-package.ps1
+```
+
+El paquete incluye `config.php` e `install.php` sanitizados, `database-import.sql` y `INSTRUCCIONES.txt`. Guía completa: [`deploy/free-hosting/DEPLOYMENT.md`](deploy/free-hosting/DEPLOYMENT.md).
+
+> Vercel, GitHub Pages y Cloud SQL no son opciones gratuitas válidas para este sistema completo.
+
+## Despliegue Docker (Cloud Run / Railway / Render)
 
 Vercel no ejecuta PHP de forma oficial; para el sistema completo usa Docker con Apache + PHP 8.4 y MySQL gestionado:
 
-- `Dockerfile`, `docker-compose.yml`, `railway.toml`, `render.yaml` y `.env.example` están en la raíz.
+- `Dockerfile`, `docker-compose.yml`, `cloudbuild.yaml`, `railway.toml`, `render.yaml` y `.env.example` están en la raíz.
 - `config.php` se genera automáticamente desde variables de entorno al arrancar.
 - La base se inicializa con `database.sql` de forma idempotente.
 - Healthcheck: `/robots.php`.
-- Guía completa: [`deploy/DEPLOYMENT.md`](deploy/DEPLOYMENT.md).
+- Guía Docker general: [`deploy/DEPLOYMENT.md`](deploy/DEPLOYMENT.md).
+- Guía Google Cloud Run: [`deploy/cloud-run/DEPLOYMENT.md`](deploy/cloud-run/DEPLOYMENT.md).
 
 ```powershell
 copy .env.example .env

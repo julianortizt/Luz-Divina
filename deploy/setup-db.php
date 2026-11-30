@@ -15,7 +15,10 @@ if ($name === '') {
     exit(1);
 }
 
-$dsn = "mysql:host={$host};port={$port};charset=utf8mb4";
+$socket = trim((string)($config['db_socket'] ?? ''));
+$dsn = $socket !== ''
+    ? "mysql:unix_socket={$socket};charset=utf8mb4"
+    : "mysql:host={$host};port={$port};charset=utf8mb4";
 $options = [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

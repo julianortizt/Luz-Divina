@@ -1,0 +1,41 @@
+substitutions:
+  _REGION: us-central1
+  _CLOUDSQL_INSTANCE: replace-me
+
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/luz-divina/luz-divina:$SHORT_SHA'
+      - '.'
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/luz-divina/luz-divina:$SHORT_SHA'
+
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - luz-divina
+      - '--image=${_REGION}-docker.pkg.dev/$PROJECT_ID/luz-divina/luz-divina:$SHORT_SHA'
+      - '--region=${_REGION}'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--port=8080'
+      - '--memory=512Mi'
+      - '--cpu=1'
+      - '--concurrency=80'
+      - '--max-instances=1'
+      - '--add-cloudsql-instances=${_CLOUDSQL_INSTANCE}'
+      - '--set-env-vars=DB_SOCKET=/cloudsql/${_CLOUDSQL_INSTANCE},DB_NAME=luz_divina'
+      - '--set-secrets=DB_USER=luz-db-user:latest,DB_PASS=luz-db-pass:latest,ADMIN_EMAIL=luz-admin-email:latest,ADMIN_PASSWORD=luz-admin-password:latest,GROQ_API_KEY=luz-groq-key:latest,APP_URL=luz-app-url:latest,WHATSAPP_NUMBER=luz-whatsapp:latest'
+
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/luz-divina/luz-divina:$SHORT_SHA'
